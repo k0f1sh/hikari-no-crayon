@@ -1,4 +1,5 @@
 import type { Effect } from "../types";
+import { withPressureSize } from "./pressureDraw";
 
 export function stepEffectsInPlace(effects: Effect[], maxEffects = Number.POSITIVE_INFINITY): void {
   const initialLength = effects.length;
@@ -6,8 +7,15 @@ export function stepEffectsInPlace(effects: Effect[], maxEffects = Number.POSITI
 
   for (let readIndex = 0; readIndex < initialLength; readIndex += 1) {
     const effect = effects[readIndex];
-    effect.move();
-    effect.render();
+    if (effect.pressureSizeScale !== undefined && effect.pressureSizeScale !== 1) {
+      withPressureSize(effect.pressureSizeScale, () => {
+        effect.move();
+        effect.render();
+      });
+    } else {
+      effect.move();
+      effect.render();
+    }
 
     if (!effect.delFlg) {
       effects[writeIndex] = effect;

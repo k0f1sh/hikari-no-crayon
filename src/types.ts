@@ -17,6 +17,7 @@ export interface MouseState {
 }
 
 export interface Effect {
+  pressureSizeScale?: number;
   delFlg: boolean;
   move(): void;
   render(): void;

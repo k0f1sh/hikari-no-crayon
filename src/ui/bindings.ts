@@ -34,6 +34,8 @@ import { startPreviewAnimations, stopPreviewAnimations } from "./presetPreview";
 import { bindCanvasGestureGuards } from "./canvasGestureGuards";
 import { setHudTurtleCursor } from "../core/hud";
 import { forEachSymmetryPoint } from "../core/symmetry";
+import { updatePressure, renderPressureScale, type PressureState } from "../core/pressure";
+import { withPressureSize } from "../core/pressureDraw";
 
 function byId<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id) as T | null;
@@ -554,11 +556,11 @@ export function bindUiEvents(): void {
     });
   };
 
-  const drawWithSymmetryForPointer = (pointerId: number | null, x: number, y: number) => {
+  const drawWithSymmetryForPointer = (pointerId: number | null, x: number, y: number, sizeScale = 1) => {
     const prevPointerId = app.activePointerId;
     app.activePointerId = pointerId;
     try {
-      drawWithSymmetry(x, y);
+      withPressureSize(sizeScale, () => drawWithSymmetry(x, y));
     } finally {
       app.activePointerId = prevPointerId;
     }
@@ -2631,7 +2633,14 @@ export function bindUiEvents(): void {
 
   startDockColorPreviewSync();
   const activePointerIds = new Set<number>();
-  const lastStrokePoints = new Map<number, { x: number; y: number }>();
+  const pressureStates = new Map<number, PressureState>();
+  const lastStrokePoints = new Map<number, { x: number; y: number; sizeScale: number }>();
+
+  const samplePressure = (event: PointerEvent) => {
+    const state = updatePressure(pressureStates.get(event.pointerId), event.pointerType, event.pressure, event.timeStamp);
+    pressureStates.set(event.pointerId, state);
+    return renderPressureScale(state);
+  };
 
   const shouldUseLinearInterpolationForCurrentPen = () => {
     const penName = app.selectedPenName;
@@ -2663,13 +2672,14 @@ export function bindUiEvents(): void {
     if (activePointerIds.has(event.pointerId) && app.penTool) {
       const currentX = Number(app.mouse.x);
       const currentY = Number(app.mouse.y);
+      const sizeScale = samplePressure(event);
       const shouldInterpolateStroke = shouldUseLinearInterpolationForCurrentPen();
       const lastStrokePoint = lastStrokePoints.get(event.pointerId) ?? null;
       if (shouldInterpolateStroke && lastStrokePoint) {
         const dx = currentX - lastStrokePoint.x;
         const dy = currentY - lastStrokePoint.y;
         const dist = Math.hypot(dx, dy);
-        const interpolationStep = getInterpolationStepForCurrentPen();
+        const interpolationStep = getInterpolationStepForCurrentPen() * Math.min(lastStrokePoint.sizeScale, sizeScale);
         const steps = Math.ceil(dist / interpolationStep);
         if (steps > 1) {
           for (let i = 1; i <= steps; i += 1) {
@@ -2678,15 +2688,16 @@ export function bindUiEvents(): void {
               event.pointerId,
               lastStrokePoint.x + dx * t,
               lastStrokePoint.y + dy * t,
+              Math.round((lastStrokePoint.sizeScale + (sizeScale - lastStrokePoint.sizeScale) * t) * 100) / 100,
             );
           }
         } else {
-          drawWithSymmetryForPointer(event.pointerId, currentX, currentY);
+          drawWithSymmetryForPointer(event.pointerId, currentX, currentY, sizeScale);
         }
       } else {
-        drawWithSymmetryForPointer(event.pointerId, currentX, currentY);
+        drawWithSymmetryForPointer(event.pointerId, currentX, currentY, sizeScale);
       }
-      lastStrokePoints.set(event.pointerId, { x: currentX, y: currentY });
+      lastStrokePoints.set(event.pointerId, { x: currentX, y: currentY, sizeScale });
       app.didDrawInStroke = true;
     }
   });
@@ -2710,8 +2721,10 @@ export function bindUiEvents(): void {
     applyDrawCompositeOperation();
     const x = Number(app.mouse.x);
     const y = Number(app.mouse.y);
-    drawWithSymmetryForPointer(event.pointerId, x, y);
-    lastStrokePoints.set(event.pointerId, { x, y });
+    pressureStates.delete(event.pointerId);
+    const sizeScale = samplePressure(event);
+    drawWithSymmetryForPointer(event.pointerId, x, y, sizeScale);
+    lastStrokePoints.set(event.pointerId, { x, y, sizeScale });
     app.didDrawInStroke = true;
   });
 
@@ -2720,6 +2733,7 @@ export function bindUiEvents(): void {
       return;
     }
     lastStrokePoints.delete(event.pointerId);
+    pressureStates.delete(event.pointerId);
     resetPenPointerStrokeState(event.pointerId);
     try {
       if (canvas.hasPointerCapture?.(event.pointerId)) {
