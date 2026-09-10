@@ -106,8 +106,10 @@ function setupRadioGroup(name: string, onChange: (value: string) => void) {
 }
 
 function setPointerPosition(event: PointerEvent): void {
-  app.mouse.x = event.pageX;
-  app.mouse.y = event.pageY;
+  const canvas = requireCanvas();
+  const rect = canvas.getBoundingClientRect();
+  app.mouse.x = (event.clientX - rect.left) * canvas.width / (rect.width || canvas.width);
+  app.mouse.y = (event.clientY - rect.top) * canvas.height / (rect.height || canvas.height);
 }
 
 const PEN_CUSTOM_CONTROLS_ID = "pen_custom_controls";
@@ -2645,12 +2647,20 @@ export function bindUiEvents(): void {
     return Math.max(2, app.penSize * 0.35);
   };
 
-  canvas.addEventListener("pointermove", (event) => {
+  // Window listeners keep an active stroke working even if pointer capture fails
+  // or is lost. Hovering over UI must not update the drawing cursor.
+  window.addEventListener("pointermove", (event) => {
+    if (event.target !== canvas && !activePointerIds.has(event.pointerId)) {
+      return;
+    }
+    if (event.pointerType !== "touch" && event.buttons === 0 && activePointerIds.has(event.pointerId)) {
+      stopDrawing(event);
+    }
     setPointerPosition(event);
     applyDrawCompositeOperation();
     if (activePointerIds.has(event.pointerId) && app.penTool) {
-      const currentX = event.pageX;
-      const currentY = event.pageY;
+      const currentX = Number(app.mouse.x);
+      const currentY = Number(app.mouse.y);
       const shouldInterpolateStroke = shouldUseLinearInterpolationForCurrentPen();
       const lastStrokePoint = lastStrokePoints.get(event.pointerId) ?? null;
       if (shouldInterpolateStroke && lastStrokePoint) {
@@ -2680,6 +2690,9 @@ export function bindUiEvents(): void {
   });
 
   canvas.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) {
+      return;
+    }
     const wasDrawing = activePointerIds.size > 0;
     activePointerIds.add(event.pointerId);
     app.isDown = true;
@@ -2687,20 +2700,31 @@ export function bindUiEvents(): void {
       app.didDrawInStroke = false;
     }
     setPointerPosition(event);
-    if (canvas.setPointerCapture) {
-      canvas.setPointerCapture(event.pointerId);
+    try {
+      canvas.setPointerCapture?.(event.pointerId);
+    } catch {
+      // The window listeners provide a fallback when capture is unavailable.
     }
-    drawWithSymmetryForPointer(event.pointerId, event.pageX, event.pageY);
-    lastStrokePoints.set(event.pointerId, { x: event.pageX, y: event.pageY });
+    applyDrawCompositeOperation();
+    const x = Number(app.mouse.x);
+    const y = Number(app.mouse.y);
+    drawWithSymmetryForPointer(event.pointerId, x, y);
+    lastStrokePoints.set(event.pointerId, { x, y });
     app.didDrawInStroke = true;
   });
 
   const stopDrawing = (event: PointerEvent) => {
-    activePointerIds.delete(event.pointerId);
+    if (!activePointerIds.delete(event.pointerId)) {
+      return;
+    }
     lastStrokePoints.delete(event.pointerId);
     resetPenPointerStrokeState(event.pointerId);
-    if (canvas.hasPointerCapture?.(event.pointerId)) {
-      canvas.releasePointerCapture(event.pointerId);
+    try {
+      if (canvas.hasPointerCapture?.(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // A browser may already have invalidated the pointer; still finish cleanup.
     }
     app.isDown = activePointerIds.size > 0;
     if (activePointerIds.size > 0) {
@@ -2713,9 +2737,21 @@ export function bindUiEvents(): void {
     }
   };
 
-  canvas.addEventListener("pointerup", stopDrawing);
-  canvas.addEventListener("pointercancel", stopDrawing);
-  canvas.addEventListener("pointerleave", stopDrawing);
+  window.addEventListener("pointerup", stopDrawing);
+  window.addEventListener("pointercancel", stopDrawing);
+  // Leaving the canvas / hover range is not a reliable contact-end signal.
+  // Capture loss also keeps the stroke active through the window fallback.
+  const stopAllDrawing = () => {
+    for (const pointerId of activePointerIds) {
+      stopDrawing({ pointerId } as PointerEvent);
+    }
+  };
+  window.addEventListener("blur", stopAllDrawing);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopAllDrawing();
+    }
+  });
   canvas.addEventListener("mouseout", () => {
     app.mouse.x = "none";
     app.mouse.y = "none";
