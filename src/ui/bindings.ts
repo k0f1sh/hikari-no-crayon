@@ -31,6 +31,7 @@ import {
 import { exportPng } from "../core/export";
 import { PEN_CATALOG } from "../tools/penCatalog";
 import { startPreviewAnimations, stopPreviewAnimations } from "./presetPreview";
+import { bindCanvasGestureGuards } from "./canvasGestureGuards";
 import { setHudTurtleCursor } from "../core/hud";
 import { forEachSymmetryPoint } from "../core/symmetry";
 
@@ -2625,6 +2626,7 @@ export function bindUiEvents(): void {
 
   const canvas = requireCanvas();
   canvas.style.touchAction = "none";
+  bindCanvasGestureGuards(canvas);
   window.addEventListener("resize", updateRecordFrameHud);
 
   startDockColorPreviewSync();
