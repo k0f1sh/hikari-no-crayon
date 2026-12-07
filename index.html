@@ -21,6 +21,9 @@
         visibility: hidden;
       }
     </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" />
     <script async defer src="https://buttons.github.io/buttons.js"></script>
     <script type="module" src="/src/main.ts"></script>
   </head>
@@ -36,7 +39,7 @@
           <div id="record_status" aria-live="polite">● 録画中 10s</div>
         </div>
 
-        <button type="button" id="dock_show_button" aria-label="めにゅーをひょうじ">⌃</button>
+        <button type="button" id="dock_show_button" aria-label="だす" title="だす"><svg class="hc-ico" viewBox="0 0 24 24"><path d="M2.5 12C3.5 9.5 7 5 12 5s8.5 4.5 9.5 7c-1 2.5-4.5 7-9.5 7s-8.5-4.5-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
         <div id="menu" style="display: none">
           <h1 id="plh">ぺんのしゅるい</h1>
           <ul id="pl" class="pen_list">
@@ -301,13 +304,10 @@
                 <span>さんぷる</span>
                 <select id="turtle_sample">
                   <option value="">さんぷるをえらんでください</option>
-                  <option value="tree">き</option>
-                  <option value="square">しかく</option>
                   <option value="circle">まる</option>
-                  <option value="flower">おはな</option>
                   <option value="spiral">うずまき</option>
-                  <option value="snowflake">ゆきのけっしょう</option>
-                  <option value="koch_recursive">こっほきょくせん</option>
+                  <option value="rainbow_star">にじのほし</option>
+                  <option value="spinning_squares">くるくるしかく</option>
                   <option value="sierpinski">しぇるぴんすきー</option>
                   <option value="pen_zigzag">ぺんきりかえしざぐざぐ</option>
                 </select>
@@ -322,9 +322,9 @@
                   <span>なぞりそくど</span>
                   <select id="turtle_speed">
                     <option value="1">ゆっくり</option>
-                    <option value="2" selected>ふつう</option>
-                    <option value="4">はやめ</option>
-                    <option value="8">とてもはやい</option>
+                    <option value="8" selected>ふつう</option>
+                    <option value="16">はやい</option>
+                    <option value="64">とてもはやい</option>
                   </select>
                 </label>
                 <label class="turtle_label turtle_label_inline">
@@ -420,79 +420,115 @@
           </div>
         </div>
 
-        <div id="bottom_dock">
-          <div class="dock_row dock_row_top">
-            <button type="button" class="dock_btn" id="simple_settings_button">
-              <span class="simple_settings_icon" aria-hidden="true">😊</span>
-              <span class="dock_main">ぷりせっと</span>
-            </button>
-            <button type="button" class="dock_btn dock_btn_pen" data-panel="pl">
-              <span class="dock_pen_brush_icon" aria-hidden="true">🖌️</span>
-              <span class="dock_main dock_pen_label" id="pen_dock_value"><span class="dock_pen_icon_text">光</span><span class="dock_pen_name_text">ひかりのくれよん</span></span>
-              <span class="dock_pen_custom_gear" data-panel="pc" aria-label="ぺんかすたむ">⚙</span>
-            </button>
-            <label class="dock_inline dock_size_inline">
-              <span class="dock_main">おおきさ</span>
-              <input type="range" id="dock_size_range" min="1" max="200" step="1" value="40" />
-              <span class="dock_size_labels">
-                <span class="dock_size_label_min">😊<br>ちいさい</span>
-                <span class="dock_sub" id="size_dock_value">40px</span>
-                <span class="dock_size_label_max">😊<br>おおきい</span>
-              </span>
-            </label>
-            <label class="dock_inline dock_color_inline">
-              <span class="dock_color_emoji" aria-hidden="true">🎨</span>
-              <input type="color" id="dock_color_picker" value="#56b1ff" />
-            </label>
-            <button type="button" class="dock_btn dock_btn_turtle" id="turtle_open_button">
-              <span class="dock_turtle_emoji">🐢</span>
-              <span class="dock_main">かめ</span>
-            </button>
+        <div id="bottom_dock" class="hc-ui kd-ui">
+          <div class="hc-bar hc-brand" aria-hidden="true">
+            <span class="kd-brand-star">★</span>
+            <span class="kd-brand-name"><span>ひ</span><span>か</span><span>り</span><span>の</span><span>く</span><span>れ</span><span>よ</span><span>ん</span></span>
           </div>
 
-          <div class="dock_row dock_row_bottom">
-            <div class="dock_mode_item">
-              <button type="button" class="dock_btn" data-panel="ml">
-                <span class="dock_main">れいんぼー</span>
-                <span class="dock_sub" id="rainbow_dock_value">OFF</span>
+          <div class="kd-row kd-tools">
+              <button type="button" class="dock_btn hc-icon-btn kd-c-mint" id="simple_settings_button" aria-label="おてほん" title="おてほん">
+                <svg class="hc-ico" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+                <span class="dock_main kd-label">おてほん</span>
               </button>
-              <button type="button" class="dock_mode_menu_button" id="rainbow_menu_button" aria-label="れいんぼーせっていをひらく">⚙</button>
-            </div>
-            <div class="dock_mode_item">
-              <button type="button" class="dock_btn" data-panel="at" id="dock_auto_toggle_button">
-                <span class="dock_main">おーと</span>
-                <span class="dock_sub" id="auto_dock_value">OFF</span>
+              <div class="hc-pen-group">
+                <button type="button" class="dock_btn dock_btn_pen" data-panel="pl" aria-label="ぺんをえらぶ" title="ぺん">
+                  <span class="dock_pen_brush_icon" aria-hidden="true"></span>
+                  <span class="dock_main dock_pen_label" id="pen_dock_value"><span class="dock_pen_name_text">ひかりのくれよん</span></span>
+                </button>
+                <button type="button" class="dock_pen_custom_gear hc-icon-btn hc-sm" data-panel="pc" aria-label="ぺんのせってい" title="ぺんのせってい">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                </button>
+                <span class="kd-label kd-label-static">ぺん</span>
+              </div>
+              <label class="dock_inline dock_size_inline hc-size">
+                <span class="dock_sub hc-size-value" id="size_dock_value">40px</span>
+                <input type="range" id="dock_size_range" min="1" max="200" step="1" value="40" aria-label="おおきさ" />
+                <span class="dock_main hc-caption">おおきさ</span>
+              </label>
+              <div class="kd-color-group">
+              <label class="dock_inline dock_color_inline hc-color" title="いろ">
+                <input type="color" id="dock_color_picker" value="#56b1ff" aria-label="いろ" />
+              </label>
+              <span class="kd-label kd-label-static kd-color-label" aria-hidden="true">いろ</span>
+              </div>
+              <button type="button" class="dock_btn dock_btn_turtle hc-icon-btn kd-c-green" id="turtle_open_button" aria-label="かめ" title="かめ">
+                <svg class="hc-ico" viewBox="0 0 24 24"><ellipse cx="11" cy="13" rx="6.5" ry="5"/><path d="M17.5 12.5c1.5-1.8 3.5-1.2 3.5.3 0 1.4-1.6 2-3 1.4M7 17.5l-1.5 2M15 17.5l1.5 2M7 8.8L5.5 7M15 8.8L16.5 7M4.5 13H3M8.5 11l2.5 2.5 2.5-2.5"/></svg>
+                <span class="dock_main kd-label">かめ</span>
               </button>
-              <button type="button" class="dock_mode_menu_button" id="auto_menu_button" aria-label="おーとせっていをひらく">⚙</button>
+          </div>
+
+          <div class="kd-row kd-lower">
+            <div class="kd-modes">
+              <div class="dock_mode_item kd-m-rainbow">
+                <button type="button" class="dock_btn hc-mode" data-panel="ml" aria-pressed="false">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0118 0M6.5 17a5.5 5.5 0 0111 0"/></svg>
+                  <span class="dock_main">にじいろ</span><span class="dock_sub hc-sr" id="rainbow_dock_value">OFF</span>
+                </button>
+                <button type="button" class="dock_mode_menu_button" id="rainbow_menu_button" aria-label="にじいろのせってい" title="にじいろのせってい">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                </button>
+              </div>
+              <div class="dock_mode_item kd-m-auto">
+                <button type="button" class="dock_btn hc-mode" data-panel="at" id="dock_auto_toggle_button" aria-pressed="false">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M5 19L15 9M14 4v3M19 9h-3M17.5 5.5l-2 2M10 4.5l.8 1.6M19.5 13l-1.6-.8"/></svg>
+                  <span class="dock_main">おーと</span><span class="dock_sub hc-sr" id="auto_dock_value">OFF</span>
+                </button>
+                <button type="button" class="dock_mode_menu_button" id="auto_menu_button" aria-label="おーとのせってい" title="おーとのせってい">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                </button>
+              </div>
+              <div class="dock_mode_item kd-m-fade">
+                <button type="button" class="dock_btn hc-mode" data-panel="fd" id="dock_fade_toggle_button" aria-pressed="false">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18M12 3a9 9 0 010 18M16 6.5v11M19.5 9.5v5"/></svg>
+                  <span class="dock_main">きえる</span><span class="dock_sub hc-sr" id="fade_dock_value">OFF</span>
+                </button>
+                <button type="button" class="dock_mode_menu_button" id="fade_menu_button" aria-label="きえるのせってい" title="きえるのせってい">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                </button>
+              </div>
+              <div class="dock_mode_item kd-m-yami">
+                <button type="button" class="dock_btn hc-mode" data-panel="yh" aria-pressed="false">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+                  <span class="dock_main">やみ</span><span class="dock_sub hc-sr" id="yami_dock_value">OFF</span>
+                </button>
+                <button type="button" class="dock_mode_menu_button" id="yami_menu_button" aria-label="やみのせってい" title="やみのせってい">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                </button>
+              </div>
+              <div class="dock_mode_item kd-m-sym">
+                <button type="button" class="dock_btn hc-mode" data-panel="sy" aria-pressed="false">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg>
+                  <span class="dock_main">かがみ</span><span class="dock_sub hc-sr" id="symmetry_dock_value">OFF</span>
+                </button>
+                <button type="button" class="dock_mode_menu_button" id="symmetry_menu_button" aria-label="かがみのせってい" title="かがみのせってい">
+                  <svg class="hc-ico" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+                </button>
+              </div>
             </div>
-            <div class="dock_mode_item">
-              <button type="button" class="dock_btn" data-panel="fd" id="dock_fade_toggle_button">
-                <span class="dock_main">ふぇーど</span>
-                <span class="dock_sub" id="fade_dock_value">OFF</span>
+            <span class="kd-vsep" aria-hidden="true"></span>
+            <div class="kd-actions">
+              <button type="button" class="dock_btn hc-icon-btn kd-c-yellow" id="dock_undo_button" aria-label="もどす" title="もどす">
+                <svg class="hc-ico" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>
+                <span class="kd-label">もどす</span>
               </button>
-              <button type="button" class="dock_mode_menu_button" id="fade_menu_button" aria-label="ふぇーどせっていをひらく">⚙</button>
-            </div>
-            <div class="dock_mode_item">
-              <button type="button" class="dock_btn" data-panel="yh">
-                <span class="dock_main">やみ</span>
-                <span class="dock_sub" id="yami_dock_value">OFF</span>
+              <button type="button" class="dock_btn hc-icon-btn kd-c-yellow" id="dock_redo_button" aria-label="やりなおす" title="やりなおす">
+                <svg class="hc-ico" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg>
+                <span class="kd-label">すすむ</span>
               </button>
-              <button type="button" class="dock_mode_menu_button" id="yami_menu_button" aria-label="やみせっていをひらく">⚙</button>
-            </div>
-            <div class="dock_mode_item">
-              <button type="button" class="dock_btn" data-panel="sy">
-                <span class="dock_main">たいしょう</span>
-                <span class="dock_sub" id="symmetry_dock_value">OFF</span>
+              <button type="button" class="dock_btn hc-icon-btn hc-danger kd-c-pink" id="dock_clear_button" aria-label="ぜんぶけす" title="ぜんぶけす">
+                <svg class="hc-ico" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>
+                <span class="kd-label">けす</span>
               </button>
-              <button type="button" class="dock_mode_menu_button" id="symmetry_menu_button" aria-label="たいしょうせっていをひらく">⚙</button>
+              <button type="button" class="dock_btn hc-icon-btn kd-c-sky" data-panel="etc" aria-label="そのほか" title="そのほか">
+                <svg class="hc-ico hc-fill" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/></svg>
+                <span class="kd-label">そのほか</span>
+              </button>
+              <button type="button" class="dock_btn hc-icon-btn kd-c-lilac" id="dock_hide_button" aria-label="かくす" title="かくす">
+                <svg class="hc-ico" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0112 5c5 0 8.5 4.5 9.5 7a13 13 0 01-2.6 3.8M6.6 6.6C4.6 8 3.2 10 2.5 12c1 2.5 4.5 7 9.5 7 1.8 0 3.4-.6 4.8-1.4M9.9 9.9a3 3 0 004.2 4.2"/></svg>
+                <span class="kd-label">かくす</span>
+              </button>
             </div>
-            <button type="button" class="dock_btn dock_quick_btn" id="dock_undo_button">もどる</button>
-            <button type="button" class="dock_btn dock_quick_btn" id="dock_redo_button">すすむ</button>
-            <button type="button" class="dock_btn dock_quick_btn dock_quick_clear" id="dock_clear_button">けす</button>
-            <button type="button" class="dock_btn dock_quick_btn" data-panel="etc">
-              <span class="dock_main">そのた</span>
-            </button>
-            <button type="button" class="dock_btn dock_hide_fab" id="dock_hide_button" aria-label="めにゅーをかくす">⌄</button>
           </div>
         </div>
       </div>

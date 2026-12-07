@@ -707,32 +707,38 @@ export function bindUiEvents(): void {
   const updateModeDockValue = () => {
     rainbowDockValue.textContent = app.isRainbowMode ? "ON" : "OFF";
     modeDockButton?.classList.toggle("is-on-state", app.isRainbowMode);
+    modeDockButton?.setAttribute("aria-pressed", String(app.isRainbowMode));
   };
 
   const updateAutoDockValue = () => {
     autoDockValue.textContent = app.isAutoMode ? "ON" : "OFF";
     autoDockButton?.classList.toggle("is-on-state", app.isAutoMode);
+    autoDockButton?.setAttribute("aria-pressed", String(app.isAutoMode));
   };
 
   const updateFadeDockValue = () => {
     fadeDockValue.textContent = app.isFadeMode ? "ON" : "OFF";
     fadeDockButton?.classList.toggle("is-on-state", app.isFadeMode);
+    fadeDockButton?.setAttribute("aria-pressed", String(app.isFadeMode));
   };
 
   const updateYamiDockValue = () => {
     yamiDockValue.textContent = app.isYamiMode ? "ON" : "OFF";
     yamiDockButton?.classList.toggle("is-on-state", app.isYamiMode);
+    yamiDockButton?.setAttribute("aria-pressed", String(app.isYamiMode));
   };
 
   const updateSymmetryDockValue = () => {
     if (!app.isSymmetryMode) {
       symmetryDockValue.textContent = "OFF";
       symmetryDockButton?.classList.remove("is-on-state");
+      symmetryDockButton?.setAttribute("aria-pressed", "false");
       return;
     }
     const typeLabel = app.symmetryType === "mirror" ? "M" : "R";
     symmetryDockValue.textContent = `${typeLabel}${app.symmetryCount}`;
     symmetryDockButton?.classList.add("is-on-state");
+    symmetryDockButton?.setAttribute("aria-pressed", "true");
   };
 
   const commitHistory = () => {
@@ -1140,11 +1146,13 @@ export function bindUiEvents(): void {
       button.classList.remove("is-active");
     });
     activePanelId = null;
+    delete menu.dataset.panel;
     menu.style.display = "none";
   };
 
   const setActivePanel = (panelId: string) => {
     activePanelId = panelId;
+    menu.dataset.panel = panelId;
     menu.style.display = "";
     panelIds.forEach((id) => {
       panels[id].style.display = id === panelId ? "" : "none";
@@ -1157,7 +1165,8 @@ export function bindUiEvents(): void {
 
   const panelDockButtons = dockButtons.filter((button) => {
     const panelId = button.dataset.panel;
-    return panelId && panelId !== "ml" && panelId !== "yh" && panelId !== "sy";
+    // Mode toggles (ml/at/fd/yh/sy) only switch the mode; their settings open from the adjacent menu button.
+    return panelId && !["ml", "at", "fd", "yh", "sy"].includes(panelId);
   });
 
   // Pen custom gear overlay: intercept click before parent button
@@ -1746,17 +1755,9 @@ export function bindUiEvents(): void {
   };
 
   const turtleSamples: Record<string, (dims: { width: number; height: number; min: number }) => string> = {
-    square: ({ min }) => {
-      const side = Math.max(40, Math.round(min * 0.22));
-      return `repeat 4 [ fd ${side} rt 90 ]`;
-    },
     circle: ({ min }) => {
       const step = Math.max(4, Math.round(min * 0.02));
       return `repeat 36 [ fd ${step} rt 10 ]`;
-    },
-    flower: ({ min }) => {
-      const petalStep = Math.max(2, Math.round(min * 0.008));
-      return `repeat 12 [ repeat 36 [ fd ${petalStep} rt 10 ] rt 30 ]`;
     },
     spiral: ({ min }) => {
       const turns = Math.min(120, Math.max(90, Math.round(min * 0.08)));
@@ -1778,39 +1779,37 @@ export function bindUiEvents(): void {
         `call spiral [${turns} ${startLen} ${delta} ${startSize}]`,
       ].join("\n");
     },
-    snowflake: ({ min }) => {
-      const arm = Math.max(36, Math.round(min * 0.14));
-      const branch = Math.max(12, Math.round(arm / 3));
+    rainbow_star: ({ min }) => {
+      // 30 rainbow stars, each turned 12° from the last, bursting from the center
+      const len = Math.max(80, Math.round(min * 0.24));
       return [
-        "repeat 6 [",
-        `  fd ${arm}`,
-        `  repeat 6 [ bk ${branch} rt 60 fd ${branch} lt 60 ]`,
-        `  bk ${arm}`,
-        "  rt 60",
-        "]",
-      ].join("\n");
-    },
-    koch_recursive: ({ min }) => {
-      const length = Math.max(90, Math.round(min * 0.38));
-      return [
-        "to koch [n len] [",
+        "to star [n h] [",
         "  if n [",
-        "    call koch [n-1 len/3]",
-        "    rt 60",
-        "    call koch [n-1 len/3]",
-        "    lt 120",
-        "    call koch [n-1 len/3]",
-        "    rt 60",
-        "    call koch [n-1 len/3]",
-        "  ] [",
-        "    fd len",
-        "  ]",
+        "    hls h 60 95",
+        `    repeat 5 [ fd ${len} rt 144 ]`,
+        "    rt 12",
+        "    call star [n-1 h+12]",
+        "  ] [ ]",
         "]",
         "",
-        "repeat 3 [",
-        `  call koch [4 ${length}]`,
-        "  rt 120",
+        "call star [30 0]",
+      ].join("\n");
+    },
+    spinning_squares: ({ min }) => {
+      // squares that grow and turn a little each time, changing color as they go
+      const start = Math.max(10, Math.round(min * 0.03));
+      const step = Math.max(1.5, Math.round(min * 0.005 * 10) / 10);
+      return [
+        "to sq [n len h] [",
+        "  if n [",
+        "    hls h 60 95",
+        "    repeat 4 [ fd len rt 90 ]",
+        "    rt 10",
+        `    call sq [n-1 len+${step} h+10]`,
+        "  ] [ ]",
         "]",
+        "",
+        `call sq [36 ${start} 0]`,
       ].join("\n");
     },
     sierpinski: ({ min }) => {
@@ -1897,28 +1896,6 @@ export function bindUiEvents(): void {
       }
 
       return lines.join("\n");
-    },
-    tree: ({ min }) => {
-      const trunk = Math.max(48, Math.round(min * 0.16));
-      const offset = Math.max(40, Math.round(min * 0.24));
-      const depth = 5;
-      return [
-        "to tree [n len] [",
-        "  if n [",
-        "    fd len",
-        "    rt 20",
-        "    call tree [n-1 len*0.8]",
-        "    lt 40",
-        "    call tree [n-1 len*0.8]",
-        "    rt 20",
-        "    bk len",
-        "  ] [",
-        "  ]",
-        "]",
-        "",
-        `pu bk ${offset} pd`,
-        `call tree [${depth} ${trunk}]`,
-      ].join("\n");
     },
   };
 
@@ -2145,8 +2122,9 @@ export function bindUiEvents(): void {
       const startX = app.width / 2;
       const startY = app.height / 2;
       const speedValue = Number.parseInt(turtleSpeedInput.value, 10);
-      const pointsPerFrame = [1, 2, 4, 8].includes(speedValue) ? speedValue : 2;
-      const frameIntervalMs = speedValue === 1 ? 80 : speedValue === 2 ? 40 : 16;
+      // ゆっくり 1 / ふつう 8 / はやい 16 / とてもはやい 64 points per frame
+      const pointsPerFrame = [1, 8, 16, 64].includes(speedValue) ? speedValue : 8;
+      const frameIntervalMs = pointsPerFrame === 1 ? 80 : 16;
       const densityValue = Math.max(1, Math.min(10, Number(turtleDensity.value) || 10));
       const stepSize = 11 - densityValue;
       const traceIterator = iterateTurtleProgram(program, { startX, startY, stepSize });
