@@ -707,32 +707,38 @@ export function bindUiEvents(): void {
   const updateModeDockValue = () => {
     rainbowDockValue.textContent = app.isRainbowMode ? "ON" : "OFF";
     modeDockButton?.classList.toggle("is-on-state", app.isRainbowMode);
+    modeDockButton?.setAttribute("aria-pressed", String(app.isRainbowMode));
   };
 
   const updateAutoDockValue = () => {
     autoDockValue.textContent = app.isAutoMode ? "ON" : "OFF";
     autoDockButton?.classList.toggle("is-on-state", app.isAutoMode);
+    autoDockButton?.setAttribute("aria-pressed", String(app.isAutoMode));
   };
 
   const updateFadeDockValue = () => {
     fadeDockValue.textContent = app.isFadeMode ? "ON" : "OFF";
     fadeDockButton?.classList.toggle("is-on-state", app.isFadeMode);
+    fadeDockButton?.setAttribute("aria-pressed", String(app.isFadeMode));
   };
 
   const updateYamiDockValue = () => {
     yamiDockValue.textContent = app.isYamiMode ? "ON" : "OFF";
     yamiDockButton?.classList.toggle("is-on-state", app.isYamiMode);
+    yamiDockButton?.setAttribute("aria-pressed", String(app.isYamiMode));
   };
 
   const updateSymmetryDockValue = () => {
     if (!app.isSymmetryMode) {
       symmetryDockValue.textContent = "OFF";
       symmetryDockButton?.classList.remove("is-on-state");
+      symmetryDockButton?.setAttribute("aria-pressed", "false");
       return;
     }
     const typeLabel = app.symmetryType === "mirror" ? "M" : "R";
     symmetryDockValue.textContent = `${typeLabel}${app.symmetryCount}`;
     symmetryDockButton?.classList.add("is-on-state");
+    symmetryDockButton?.setAttribute("aria-pressed", "true");
   };
 
   const commitHistory = () => {
@@ -1140,11 +1146,13 @@ export function bindUiEvents(): void {
       button.classList.remove("is-active");
     });
     activePanelId = null;
+    delete menu.dataset.panel;
     menu.style.display = "none";
   };
 
   const setActivePanel = (panelId: string) => {
     activePanelId = panelId;
+    menu.dataset.panel = panelId;
     menu.style.display = "";
     panelIds.forEach((id) => {
       panels[id].style.display = id === panelId ? "" : "none";
@@ -1157,7 +1165,8 @@ export function bindUiEvents(): void {
 
   const panelDockButtons = dockButtons.filter((button) => {
     const panelId = button.dataset.panel;
-    return panelId && panelId !== "ml" && panelId !== "yh" && panelId !== "sy";
+    // Mode toggles (ml/at/fd/yh/sy) only switch the mode; their settings open from the adjacent menu button.
+    return panelId && !["ml", "at", "fd", "yh", "sy"].includes(panelId);
   });
 
   // Pen custom gear overlay: intercept click before parent button
