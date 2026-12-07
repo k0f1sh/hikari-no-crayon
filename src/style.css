@@ -1181,18 +1181,14 @@ body {
   white-space: nowrap;
 }
 
-#bottom_dock.hc-ui {
-  display: contents;
-}
-
 .hc-ui button {
   font: inherit;
   -webkit-tap-highlight-color: transparent;
 }
 
 /* ---- Sticker surfaces ---- */
-.hc-bar,
-.hc-rail {
+.hc-brand,
+#bottom_dock.kd-ui {
   position: fixed;
   z-index: 25;
   display: flex;
@@ -1339,25 +1335,7 @@ body {
   border-radius: 18px;
 }
 
-/* ---- Top action bar ---- */
-.hc-actions {
-  top: calc(var(--kd-gap) + env(safe-area-inset-top));
-  right: var(--kd-gap);
-  gap: 10px;
-  padding: 8px 14px 8px;
-}
-
-/* ---- Left rail: pen, size, color, presets, turtle ---- */
-.hc-rail-left {
-  left: var(--kd-gap);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 96px;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 0 12px;
-}
-
+/* ---- Tools: pen, size, color, presets, turtle ---- */
 .hc-pen-group {
   position: relative;
   display: flex;
@@ -1563,24 +1541,14 @@ body {
   box-shadow: 0 0 0 4px var(--kd-paper), 0 0 0 7px var(--kd-green), 0 0 22px 6px rgba(155, 227, 107, 0.8);
 }
 
-/* ---- Right rail: mode toggles ---- */
+/* ---- Mode toggles ---- */
 .kd-m-rainbow { --kd-c: var(--kd-rainbow); }
 .kd-m-auto { --kd-c: var(--kd-orange); }
 .kd-m-fade { --kd-c: var(--kd-purple); }
 .kd-m-yami { --kd-c: var(--kd-night); }
 .kd-m-sym { --kd-c: var(--kd-teal); }
 
-.hc-rail-right {
-  right: var(--kd-gap);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 92px;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 0 12px;
-}
-
-.hc-rail-right .dock_mode_item {
+.kd-modes .dock_mode_item {
   position: relative;
   display: flex;
   justify-content: center;
@@ -1630,7 +1598,7 @@ body {
   transform: rotate(-12deg);
 }
 
-.hc-rail-right .dock_mode_menu_button {
+.kd-modes .dock_mode_menu_button {
   position: absolute;
   top: -4px;
   right: -2px;
@@ -1650,9 +1618,9 @@ body {
 
 /* ---- Show-UI button ---- */
 #dock_show_button {
-  top: calc(var(--kd-gap) + env(safe-area-inset-top));
+  top: auto;
   right: var(--kd-gap);
-  bottom: auto;
+  bottom: calc(var(--kd-gap) + env(safe-area-inset-bottom));
   width: 56px;
   min-width: 56px;
   height: 56px;
@@ -1684,13 +1652,13 @@ body {
 
 #menu {
   z-index: 30;
-  left: calc(var(--kd-gap) + 96px + 18px);
+  left: 50%;
   right: auto;
-  top: 50%;
-  bottom: auto;
-  transform: translateY(-50%);
-  width: 400px;
-  max-height: calc(100vh - 120px);
+  top: auto;
+  bottom: calc(var(--dock-offset) + var(--kd-gap));
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100vh - var(--dock-offset) - 100px);
   padding: 18px;
   border: 4px solid var(--kd-ink);
   border-radius: 30px;
@@ -1699,24 +1667,6 @@ body {
   -webkit-backdrop-filter: none;
   box-shadow: var(--kd-pop-big);
   animation: kd-pop-in 0.32s var(--kd-bounce);
-}
-
-#menu[data-panel="ml"],
-#menu[data-panel="at"],
-#menu[data-panel="fd"],
-#menu[data-panel="yh"],
-#menu[data-panel="sy"] {
-  left: auto;
-  right: calc(var(--kd-gap) + 92px + 18px);
-  width: 330px;
-}
-
-#menu[data-panel="etc"] {
-  left: auto;
-  right: var(--kd-gap);
-  top: calc(var(--kd-gap) + 104px + env(safe-area-inset-top));
-  transform: none;
-  max-height: calc(100vh - 140px);
 }
 
 #pl,
@@ -1967,7 +1917,7 @@ body {
   min-height: 40px;
   border: 2.5px solid var(--kd-ink);
   border-radius: 14px;
-  background-color: var(--kd-paper);
+  background: var(--kd-paper);
   color: var(--kd-ink);
   font-family: var(--kd-font);
   font-size: 14px;
@@ -2162,28 +2112,145 @@ select:focus-visible,
   }
 }
 
-/* ---- Short desktop windows ---- */
-@media (min-width: 769px) and (max-height: 640px) {
-  .hc-rail-left,
-  .hc-rail-right {
-    gap: 6px;
-    padding: 10px 0 8px;
-  }
-
-  #dock_size_range {
-    height: 84px;
-  }
-
-  .hc-rail-left .hc-icon-btn > .hc-ico,
-  .hc-mode > .hc-ico {
-    width: 44px;
-    height: 44px;
-    padding: 9px;
-  }
+/* =====================================================================
+   Bottom dock layout (two rows, like the original app)
+   Row 1: おてほん / ぺん / おおきさ / いろ / かめ
+   Row 2: modes | もどす すすむ けす そのほか かくす
+   ===================================================================== */
+#bottom_dock.kd-ui {
+  left: 0;
+  right: 0;
+  bottom: calc(var(--kd-gap) + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100vw - var(--kd-gap) * 2);
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 24px 10px;
+  border-radius: 32px;
 }
 
-/* ---- Phones / narrow screens ---- */
-@media (max-width: 768px) {
+.kd-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.kd-tools {
+  gap: 22px;
+  padding-bottom: 12px;
+  border-bottom: 3px dashed rgba(51, 36, 94, 0.22);
+}
+
+.kd-lower {
+  gap: 18px;
+  padding-top: 8px;
+}
+
+.kd-modes,
+.kd-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.kd-modes {
+  gap: 26px;
+  padding: 0 8px;
+}
+
+.kd-actions {
+  gap: 14px;
+}
+
+.kd-vsep {
+  align-self: stretch;
+  width: 0;
+  margin: 4px 2px 18px;
+  border-left: 3px dotted rgba(51, 36, 94, 0.3);
+}
+
+.kd-color-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.kd-color-label {
+  margin-top: 0;
+}
+
+.hc-pen-group .kd-label-static {
+  margin-top: 4px;
+}
+
+.dock_pen_custom_gear.hc-icon-btn {
+  top: -12px;
+  right: -14px;
+}
+
+.kd-modes .dock_mode_menu_button {
+  top: -8px;
+  right: -12px;
+}
+
+.hc-mode.is-on-state::after {
+  left: -12px;
+}
+
+/* Size: horizontal slider with the value bubble beside it */
+.hc-size {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "slider value"
+    "cap cap";
+  align-items: center;
+  justify-items: center;
+  column-gap: 10px;
+  row-gap: 8px;
+}
+
+#dock_size_range {
+  grid-area: slider;
+  writing-mode: horizontal-tb;
+  direction: ltr;
+  width: 160px;
+  height: 34px;
+}
+
+.hc-size-value {
+  grid-area: value;
+}
+
+.hc-size .hc-caption {
+  grid-area: cap;
+}
+
+#dock_size_range::-webkit-slider-runnable-track {
+  width: auto;
+  height: 14px;
+  background: linear-gradient(to right, var(--kd-pink), var(--kd-yellow) var(--size-range-progress), var(--kd-paper) var(--size-range-progress));
+}
+
+#dock_size_range::-webkit-slider-thumb {
+  margin-left: 0;
+  margin-top: -10.5px;
+}
+
+#dock_size_range::-moz-range-track,
+#dock_size_range::-moz-range-progress {
+  width: auto;
+  height: 14px;
+}
+
+#dock_size_range::-moz-range-progress {
+  background: linear-gradient(to right, var(--kd-pink), var(--kd-yellow));
+}
+
+/* ---- Narrow screens: actions float at the top, dock keeps tools + modes ---- */
+@media (max-width: 860px) {
   :root {
     --kd-gap: 10px;
   }
@@ -2192,13 +2259,49 @@ select:focus-visible,
     display: none;
   }
 
-  .hc-actions {
+  #bottom_dock.kd-ui {
+    width: auto;
+    left: var(--kd-gap);
+    right: var(--kd-gap);
+    max-width: none;
+    padding: 12px 10px 8px;
+    border-radius: 26px;
+  }
+
+  .kd-actions {
+    position: fixed;
+    z-index: 26;
+    top: calc(var(--kd-gap) + env(safe-area-inset-top));
     left: var(--kd-gap);
     right: var(--kd-gap);
     justify-content: space-around;
     gap: 4px;
     padding: 6px 8px;
+    border: var(--kd-line) solid var(--kd-ink);
     border-radius: 22px;
+    background: var(--kd-cream);
+    box-shadow: var(--kd-pop-big);
+  }
+
+  .kd-vsep {
+    display: none;
+  }
+
+  .kd-tools {
+    justify-content: space-around;
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+
+  .kd-lower {
+    padding-top: 10px;
+  }
+
+  .kd-modes {
+    width: 100%;
+    justify-content: space-around;
+    gap: 6px;
+    padding: 0;
   }
 
   .hc-icon-btn > .hc-ico,
@@ -2212,22 +2315,6 @@ select:focus-visible,
   .hc-caption,
   .hc-mode .dock_main {
     font-size: 11px;
-  }
-
-  /* Left rail -> bottom toolbar */
-  .hc-rail-left {
-    top: auto;
-    bottom: calc(var(--kd-gap) + env(safe-area-inset-bottom));
-    left: var(--kd-gap);
-    right: var(--kd-gap);
-    transform: none;
-    width: auto;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-end;
-    gap: 4px;
-    padding: 8px 8px 6px;
-    border-radius: 22px;
   }
 
   .dock_btn_pen {
@@ -2247,7 +2334,12 @@ select:focus-visible,
   }
 
   .hc-size {
-    gap: 4px;
+    grid-template-columns: auto;
+    grid-template-areas:
+      "value"
+      "slider"
+      "cap";
+    row-gap: 2px;
   }
 
   .hc-size-value {
@@ -2255,44 +2347,20 @@ select:focus-visible,
     font-size: 11px;
   }
 
-  .hc-size .hc-caption {
-    display: none;
-  }
-
   #dock_size_range {
-    writing-mode: horizontal-tb;
-    direction: ltr;
-    width: 84px;
+    width: 92px;
     height: 30px;
-  }
-
-  #dock_size_range::-webkit-slider-runnable-track {
-    width: auto;
-    height: 14px;
-    background: linear-gradient(to right, var(--kd-pink), var(--kd-yellow) var(--size-range-progress), var(--kd-paper) var(--size-range-progress));
   }
 
   #dock_size_range::-webkit-slider-thumb {
     width: 26px;
     height: 26px;
-    margin-left: 0;
     margin-top: -8.5px;
-  }
-
-  #dock_size_range::-moz-range-track,
-  #dock_size_range::-moz-range-progress {
-    width: auto;
-    height: 14px;
   }
 
   .hc-color {
     width: 42px;
     height: 42px;
-    margin-bottom: 18px;
-  }
-
-  .kd-color-label {
-    display: none;
   }
 
   .hc-color::after {
@@ -2300,62 +2368,30 @@ select:focus-visible,
     left: 9px;
   }
 
-  /* Right rail -> row of mode stickers above the toolbar */
-  .hc-rail-right {
-    top: auto;
-    bottom: calc(var(--kd-gap) + 92px + env(safe-area-inset-bottom));
-    left: 0;
-    right: 0;
-    width: auto;
-    transform: none;
-    flex-direction: row;
-    justify-content: center;
-    gap: 6px;
-    padding: 12px var(--kd-gap) 4px;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .hc-rail-right::-webkit-scrollbar {
-    display: none;
-  }
-
-  .hc-rail-right .dock_mode_item {
-    flex: none;
-    width: 64px;
-  }
-
-  .hc-mode .dock_main {
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: var(--kd-cream);
-    border: 2px solid var(--kd-ink);
-  }
-
-  .hc-rail-right .dock_mode_menu_button {
+  .kd-modes .dock_mode_menu_button {
     top: -10px;
-    right: 0;
+    right: -6px;
   }
 
-  .hc-rail-right .dock_mode_menu_button > .hc-ico {
+  .kd-modes .dock_mode_menu_button > .hc-ico {
     width: 24px;
     height: 24px;
     padding: 4px;
   }
 
-  /* Panels -> bottom sheet above the controls */
+  .hc-mode.is-on-state::after {
+    left: -8px;
+  }
+
   #menu,
   #menu[data-panel] {
     left: 8px;
     right: 8px;
     top: auto;
-    bottom: calc(var(--kd-gap) + 92px + 86px + env(safe-area-inset-bottom));
+    bottom: calc(var(--dock-offset) + 6px);
     transform: none;
     width: auto;
-    max-height: min(56vh, calc(100vh - 300px));
+    max-height: calc(100vh - var(--dock-offset) - 100px);
     border-radius: 26px;
   }
 
@@ -2367,4 +2403,13 @@ select:focus-visible,
   .simple_preset_button {
     flex: 0 0 calc((100% - 14px) / 2);
   }
+}
+
+#turtle_density {
+  accent-color: var(--kd-pink);
+}
+
+#turtle_code_input {
+  font-size: 15px;
+  line-height: 1.6;
 }
