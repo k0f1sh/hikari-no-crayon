@@ -2413,3 +2413,353 @@ select:focus-visible,
   font-size: 15px;
   line-height: 1.6;
 }
+
+/* =====================================================================
+   Frosted-glass chrome for the dock, brand and phone action bar.
+   The dock paints its glass on ::before: backdrop-filter on the dock
+   itself would become the containing block for its position:fixed
+   children (brand, phone action bar) and pull them inside the dock.
+   ===================================================================== */
+:root {
+  --kd-glass: rgba(34, 26, 72, 0.42);
+  --kd-glass-edge: rgba(255, 255, 255, 0.28);
+  --kd-glass-blur: blur(18px) saturate(170%);
+  --kd-on-glass: #ffffff;
+  --kd-on-glass-soft: rgba(255, 255, 255, 0.28);
+}
+
+#bottom_dock.kd-ui {
+  background: transparent;
+  border-color: var(--kd-glass-edge);
+  border-width: 2px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+#bottom_dock.kd-ui::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--kd-glass);
+  -webkit-backdrop-filter: var(--kd-glass-blur);
+  backdrop-filter: var(--kd-glass-blur);
+}
+
+.hc-brand {
+  background: var(--kd-glass);
+  border: 2px solid var(--kd-glass-edge);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: var(--kd-glass-blur);
+  backdrop-filter: var(--kd-glass-blur);
+}
+
+#bottom_dock .kd-label,
+#bottom_dock .hc-caption,
+#bottom_dock .hc-mode .dock_main {
+  color: var(--kd-on-glass);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.kd-tools {
+  border-bottom-color: var(--kd-on-glass-soft);
+}
+
+.kd-vsep {
+  border-left-color: var(--kd-on-glass-soft);
+}
+
+#bottom_dock .hc-size-value {
+  background: var(--kd-paper);
+  color: var(--kd-ink);
+  border: 2px solid var(--kd-ink);
+}
+
+#bottom_dock .hc-icon-btn.is-disabled > .hc-ico {
+  opacity: 0.35;
+}
+
+@media (max-width: 860px) {
+  .kd-actions {
+    background: var(--kd-glass);
+    border: 2px solid var(--kd-glass-edge);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: var(--kd-glass-blur);
+    backdrop-filter: var(--kd-glass-blur);
+  }
+
+  #bottom_dock .hc-mode .dock_main {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+/* ---- Panels & dialogs on the same frosted glass ---- */
+#menu,
+.simple_settings_dialog,
+.turtle_dialog {
+  --text: var(--kd-on-glass);
+  --muted: rgba(255, 255, 255, 0.72);
+  color: var(--kd-on-glass);
+  background: var(--kd-glass);
+  border: 2px solid var(--kd-glass-edge);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  -webkit-backdrop-filter: var(--kd-glass-blur);
+  backdrop-filter: var(--kd-glass-blur);
+}
+
+/* the dialogs sit on a dimmed backdrop, so give them a touch more body */
+.simple_settings_dialog,
+.turtle_dialog {
+  background: rgba(34, 26, 72, 0.6);
+}
+
+.simple_settings_modal,
+.turtle_modal {
+  background: rgba(10, 8, 30, 0.35);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.simple_settings_dialog h2,
+.turtle_header h2,
+.etc_group_title,
+.pen_custom_title,
+.pen_custom_value,
+.turtle_label,
+.turtle_help,
+.turtle_checkbox_label,
+#turtle_density_value {
+  color: var(--kd-on-glass);
+}
+
+#menu .range_label,
+#menu .picker_label,
+#menu .export_label,
+.range_label,
+.export_label {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--kd-on-glass);
+}
+
+.range_label strong {
+  background: var(--kd-paper);
+  color: var(--kd-ink);
+}
+
+.etc_group,
+.pen_custom_panel {
+  border: 2px solid var(--kd-glass-edge);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.turtle_help_table td {
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+
+.turtle_help_table code {
+  color: #ffb3d1;
+}
+
+.pen_custom_empty {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+#menu,
+.simple_settings_dialog,
+.turtle_dialog {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+/* ---- Preset tile footers: frosted glass over the preview, tinted per preset ---- */
+.simple_preset_button {
+  --kd-tint: var(--kd-rainbow);
+}
+
+.simple_preset_button[data-simple-preset="nijiiro"] { --kd-tint: linear-gradient(90deg, #ff6b6b, #ffd84d, #6fe08b, #4fd6ff, #8f7bff); }
+.simple_preset_button[data-simple-preset="mangekyo"] { --kd-tint: linear-gradient(90deg, #5fdaff, #8f7bff); }
+.simple_preset_button[data-simple-preset="lifegame"] { --kd-tint: linear-gradient(90deg, #79ff9e, #54b6ff); }
+.simple_preset_button[data-simple-preset="futsu"] { --kd-tint: linear-gradient(90deg, #ffd84d, #ffa94d); }
+.simple_preset_button[data-simple-preset="bukimi"] { --kd-tint: linear-gradient(90deg, #ff2f45, #ff8a3d); }
+.simple_preset_button[data-simple-preset="hane"] { --kd-tint: linear-gradient(90deg, #fff3a6, #ffd84d); }
+.simple_preset_button[data-simple-preset="wafu"] { --kd-tint: linear-gradient(90deg, #e0a36b, #b8865a); }
+.simple_preset_button[data-simple-preset="yamikeshi"] { --kd-tint: linear-gradient(90deg, #6f74d8, #3f4f7a); }
+
+.simple_preset_text {
+  border-top: 0;
+  background: rgba(24, 18, 54, 0.55);
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+  padding: 8px 6px 8px;
+}
+
+.simple_preset_text::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--kd-tint);
+}
+
+.simple_preset_name {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.simple_preset_desc {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* backdrop-filter escapes the tile's overflow clip in Chromium, so round the footer itself
+   (inner radius = tile radius 22px - 3px border) */
+.simple_preset_text {
+  border-radius: 0 0 19px 19px;
+  overflow: hidden;
+}
+
+.simple_preset_button canvas {
+  border-radius: 19px;
+}
+
+/* ---- Calm controls inside glass panels/dialogs (no white or yellow slabs) ---- */
+:root {
+  --kd-field: rgba(255, 255, 255, 0.08);
+  --kd-field-hover: rgba(255, 255, 255, 0.14);
+  --kd-field-edge: rgba(255, 255, 255, 0.22);
+  --kd-primary: linear-gradient(135deg, rgba(255, 122, 168, 0.55), rgba(185, 140, 255, 0.55));
+  --kd-primary-edge: rgba(255, 170, 210, 0.7);
+}
+
+:is(#menu, .simple_settings_dialog, .turtle_dialog) :is(
+  #record_preset, #record_seconds, #record_fps, #record_resolution, #record_quality,
+  #svg_path_step, #svg_path_input, #turtle_code_input,
+  #symmetry_type, #symmetry_count, #svg_path_speed, #turtle_sample, #turtle_speed,
+  .pen_custom_select
+) {
+  border: 2px solid var(--kd-field-edge);
+  background-color: rgba(10, 8, 30, 0.35);
+  color: var(--kd-on-glass);
+}
+
+:is(#menu, .simple_settings_dialog, .turtle_dialog) :is(
+  #symmetry_type, #symmetry_count, #svg_path_speed, #record_preset, #record_resolution,
+  #record_quality, #turtle_sample, #turtle_speed, .pen_custom_select
+) {
+  background:
+    rgba(10, 8, 30, 0.35)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 12px center / 14px 14px;
+}
+
+:is(#menu, .simple_settings_dialog, .turtle_dialog) :is(select, textarea, input):hover {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+#turtle_code_input::placeholder,
+#svg_path_input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+:is(#menu, .simple_settings_dialog, .turtle_dialog) .btn,
+:is(#menu, .simple_settings_dialog, .turtle_dialog) .btn.btn-secondary {
+  border: 2px solid var(--kd-field-edge);
+  background: var(--kd-field);
+  color: var(--kd-on-glass);
+  box-shadow: none;
+}
+
+:is(#menu, .simple_settings_dialog, .turtle_dialog) .btn:hover {
+  background: var(--kd-field-hover);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+:is(#menu, .simple_settings_dialog, .turtle_dialog) .btn.btn-primary,
+#turtle_run_button {
+  border-color: var(--kd-primary-edge);
+  background: var(--kd-primary);
+  color: #fff;
+}
+
+:is(#menu, .simple_settings_dialog, .turtle_dialog) .btn.btn-primary:hover,
+#turtle_run_button:hover {
+  background: linear-gradient(135deg, rgba(255, 122, 168, 0.72), rgba(185, 140, 255, 0.72));
+}
+
+.mode_button,
+.mini_reset_button {
+  border: 2px solid var(--kd-field-edge);
+  background: var(--kd-field);
+  color: var(--kd-on-glass);
+  box-shadow: none;
+}
+
+.mode_button:has(input:checked),
+#sy .mode_button:has(#symmetry_mode:checked),
+#yh .mode_button:has(#yami_mode:checked) {
+  border-color: rgba(126, 232, 196, 0.8);
+  background: rgba(126, 232, 196, 0.28);
+  box-shadow: none;
+}
+
+.range_label strong {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--kd-on-glass);
+}
+
+.panel_close,
+.turtle_close {
+  border: 2px solid var(--kd-field-edge);
+  background: var(--kd-field);
+  color: var(--kd-on-glass);
+  box-shadow: none;
+}
+
+.panel_close:hover,
+.turtle_close:hover {
+  background: var(--kd-field-hover);
+  color: var(--kd-on-glass);
+}
+
+/* Pen tiles: glass cards instead of white stickers */
+#menu .pen_list label {
+  border: 2px solid var(--kd-field-edge);
+  background: var(--kd-field);
+  color: var(--kd-on-glass);
+  box-shadow: none;
+}
+
+#menu .pen_list label:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--kd-field-hover);
+  color: var(--kd-on-glass);
+}
+
+#menu .pen_list label.selected,
+#menu .pen_list label:has(input:checked) {
+  border-color: var(--kd-primary-edge);
+  background: var(--kd-primary);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(255, 122, 168, 0.35);
+}
+
+/* Preset tiles: drop the heavy ink frame on glass */
+.simple_preset_button {
+  border: 2px solid var(--kd-field-edge);
+  box-shadow: none;
+}
+
+.simple_preset_button:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.simple_preset_text {
+  border-radius: 0 0 20px 20px;
+}
+
+.simple_preset_button canvas {
+  border-radius: 20px;
+}

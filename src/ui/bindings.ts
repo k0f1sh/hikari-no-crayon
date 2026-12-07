@@ -1755,17 +1755,9 @@ export function bindUiEvents(): void {
   };
 
   const turtleSamples: Record<string, (dims: { width: number; height: number; min: number }) => string> = {
-    square: ({ min }) => {
-      const side = Math.max(40, Math.round(min * 0.22));
-      return `repeat 4 [ fd ${side} rt 90 ]`;
-    },
     circle: ({ min }) => {
       const step = Math.max(4, Math.round(min * 0.02));
       return `repeat 36 [ fd ${step} rt 10 ]`;
-    },
-    flower: ({ min }) => {
-      const petalStep = Math.max(2, Math.round(min * 0.008));
-      return `repeat 12 [ repeat 36 [ fd ${petalStep} rt 10 ] rt 30 ]`;
     },
     spiral: ({ min }) => {
       const turns = Math.min(120, Math.max(90, Math.round(min * 0.08)));
@@ -1785,41 +1777,6 @@ export function bindUiEvents(): void {
         "]",
         "",
         `call spiral [${turns} ${startLen} ${delta} ${startSize}]`,
-      ].join("\n");
-    },
-    snowflake: ({ min }) => {
-      const arm = Math.max(36, Math.round(min * 0.14));
-      const branch = Math.max(12, Math.round(arm / 3));
-      return [
-        "repeat 6 [",
-        `  fd ${arm}`,
-        `  repeat 6 [ bk ${branch} rt 60 fd ${branch} lt 60 ]`,
-        `  bk ${arm}`,
-        "  rt 60",
-        "]",
-      ].join("\n");
-    },
-    koch_recursive: ({ min }) => {
-      const length = Math.max(90, Math.round(min * 0.38));
-      return [
-        "to koch [n len] [",
-        "  if n [",
-        "    call koch [n-1 len/3]",
-        "    rt 60",
-        "    call koch [n-1 len/3]",
-        "    lt 120",
-        "    call koch [n-1 len/3]",
-        "    rt 60",
-        "    call koch [n-1 len/3]",
-        "  ] [",
-        "    fd len",
-        "  ]",
-        "]",
-        "",
-        "repeat 3 [",
-        `  call koch [4 ${length}]`,
-        "  rt 120",
-        "]",
       ].join("\n");
     },
     sierpinski: ({ min }) => {
@@ -1906,28 +1863,6 @@ export function bindUiEvents(): void {
       }
 
       return lines.join("\n");
-    },
-    tree: ({ min }) => {
-      const trunk = Math.max(48, Math.round(min * 0.16));
-      const offset = Math.max(40, Math.round(min * 0.24));
-      const depth = 5;
-      return [
-        "to tree [n len] [",
-        "  if n [",
-        "    fd len",
-        "    rt 20",
-        "    call tree [n-1 len*0.8]",
-        "    lt 40",
-        "    call tree [n-1 len*0.8]",
-        "    rt 20",
-        "    bk len",
-        "  ] [",
-        "  ]",
-        "]",
-        "",
-        `pu bk ${offset} pd`,
-        `call tree [${depth} ${trunk}]`,
-      ].join("\n");
     },
   };
 
@@ -2154,8 +2089,9 @@ export function bindUiEvents(): void {
       const startX = app.width / 2;
       const startY = app.height / 2;
       const speedValue = Number.parseInt(turtleSpeedInput.value, 10);
-      const pointsPerFrame = [1, 2, 4, 8].includes(speedValue) ? speedValue : 2;
-      const frameIntervalMs = speedValue === 1 ? 80 : speedValue === 2 ? 40 : 16;
+      // ゆっくり 1 / ふつう 8 / はやい 16 / とてもはやい 64 points per frame
+      const pointsPerFrame = [1, 8, 16, 64].includes(speedValue) ? speedValue : 8;
+      const frameIntervalMs = pointsPerFrame === 1 ? 80 : 16;
       const densityValue = Math.max(1, Math.min(10, Number(turtleDensity.value) || 10));
       const stepSize = 11 - densityValue;
       const traceIterator = iterateTurtleProgram(program, { startX, startY, stepSize });
