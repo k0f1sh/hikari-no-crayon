@@ -1779,6 +1779,39 @@ export function bindUiEvents(): void {
         `call spiral [${turns} ${startLen} ${delta} ${startSize}]`,
       ].join("\n");
     },
+    rainbow_star: ({ min }) => {
+      // 30 rainbow stars, each turned 12° from the last, bursting from the center
+      const len = Math.max(80, Math.round(min * 0.24));
+      return [
+        "to star [n h] [",
+        "  if n [",
+        "    hls h 60 95",
+        `    repeat 5 [ fd ${len} rt 144 ]`,
+        "    rt 12",
+        "    call star [n-1 h+12]",
+        "  ] [ ]",
+        "]",
+        "",
+        "call star [30 0]",
+      ].join("\n");
+    },
+    spinning_squares: ({ min }) => {
+      // squares that grow and turn a little each time, changing color as they go
+      const start = Math.max(10, Math.round(min * 0.03));
+      const step = Math.max(1.5, Math.round(min * 0.005 * 10) / 10);
+      return [
+        "to sq [n len h] [",
+        "  if n [",
+        "    hls h 60 95",
+        "    repeat 4 [ fd len rt 90 ]",
+        "    rt 10",
+        `    call sq [n-1 len+${step} h+10]`,
+        "  ] [ ]",
+        "]",
+        "",
+        `call sq [36 ${start} 0]`,
+      ].join("\n");
+    },
     sierpinski: ({ min }) => {
       const depth = 5;
       const length = Math.max(120, Math.round(min * 0.58));
