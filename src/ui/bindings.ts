@@ -1742,6 +1742,7 @@ export function bindUiEvents(): void {
   const turtleDensity = byId<HTMLInputElement>("turtle_density");
   const turtleDensityValue = byId<HTMLElement>("turtle_density_value");
   const turtleSampleSelect = byId<HTMLSelectElement>("turtle_sample");
+  const turtleHelp = byId<HTMLDetailsElement>("turtle_help");
 
   turtleDensity.addEventListener("input", () => {
     turtleDensityValue.textContent = turtleDensity.value;
@@ -1909,6 +1910,8 @@ export function bindUiEvents(): void {
   });
 
   const openTurtleModal = () => {
+    // wide screens show the cheat sheet beside the editor; phones start with it folded
+    turtleHelp.open = window.matchMedia("(min-width: 861px)").matches;
     turtleModal.classList.add("is-open");
     turtleModal.setAttribute("aria-hidden", "false");
   };
@@ -2345,7 +2348,7 @@ export function bindUiEvents(): void {
     const seconds = clampNumber(Number(recordSecondsInput.value), 1, 120, durationSeconds);
     durationSeconds = seconds;
     recordSecondsInput.value = String(seconds);
-    recordButton.textContent = `${seconds}秒録画`;
+    recordButton.textContent = `${seconds}びょう ろくが`;
   };
 
   const updateRecordPresetFromInputs = () => {
@@ -2396,7 +2399,7 @@ export function bindUiEvents(): void {
     isRecording = recording;
     recordButton.classList.toggle("is-disabled", recording);
     recordButton.setAttribute("aria-disabled", String(recording));
-    recordButton.textContent = recording ? "録画中..." : `${durationSeconds}秒録画`;
+    recordButton.textContent = recording ? "ろくがちゅう..." : `${durationSeconds}びょう ろくが`;
     recordStatus.classList.toggle("is-visible", recording);
     updateRecordFrameHud();
     if (!recording) {
