@@ -2763,3 +2763,771 @@ select:focus-visible,
 .simple_preset_button canvas {
   border-radius: 20px;
 }
+
+/* =====================================================================
+   Panels v2 — every panel gets a titled head, settings become flat rows
+   with switches, そのほか becomes action tiles + folding sections, and
+   the turtle dialog becomes an editor with a cheat sheet beside it.
+   ===================================================================== */
+:root {
+  --pn-row: rgba(255, 255, 255, 0.09);
+  --pn-well: rgba(10, 8, 30, 0.4);
+  --pn-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+#menu [hidden],
+.turtle_dialog [hidden] {
+  display: none !important;
+}
+
+/* ---- Panel head: icon chip + title + close ---- */
+#pl,
+#pc,
+#ml,
+#at,
+#fd,
+#yh,
+#sy,
+#etc {
+  padding-top: 0;
+}
+
+#pc,
+#ml,
+#at,
+#fd,
+#yh,
+#sy {
+  display: grid;
+  gap: 8px;
+  justify-items: stretch;
+}
+
+.panel_close_row.panel_head {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 6px;
+}
+
+#menu .pen_list .panel_head {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+#etc .panel_head {
+  margin-bottom: 14px;
+}
+
+.panel_head_icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--kd-c, var(--kd-paper));
+  color: var(--kd-ink);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+.panel_head_icon.kd-m-yami {
+  color: #fff;
+}
+
+.pn-ico {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pn-ico .pn-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.panel_title,
+.turtle_header h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--kd-on-glass);
+}
+
+.panel_close,
+.turtle_close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+}
+
+/* ---- Setting rows ---- */
+#menu .range_label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 10px 14px 8px;
+  border-radius: 18px;
+  background: var(--pn-row);
+}
+
+#menu .range_label > span {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#menu .range_label > strong {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  min-width: 44px;
+  padding: 2px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+#menu .range_label > .mini_reset_button {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+#menu .range_label > input[type="range"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  margin: 0;
+}
+
+#menu .range_label > select {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  width: auto;
+  min-width: 150px;
+  margin: -2px -6px 0 0;
+}
+
+#menu .export_label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 56%);
+  align-items: center;
+  gap: 8px 10px;
+  min-height: 52px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 18px;
+  background: var(--pn-row);
+}
+
+#menu .export_label.export_label-stack {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px 6px 6px;
+}
+
+#menu .export_label.export_label-stack > span {
+  padding-left: 8px;
+}
+
+#menu .export_label:has(> input[type="checkbox"]) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-right: 12px;
+  cursor: pointer;
+}
+
+#menu .mini_reset_button {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* じくひょうじ: a switch row like the others */
+#menu .mode_button {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  max-width: none;
+  min-height: 52px;
+  padding: 6px 12px 6px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--pn-row);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#menu .mode_button:has(input:checked) {
+  border: 0;
+  background: var(--pn-row);
+}
+
+#menu .mode_button input {
+  display: block;
+}
+
+/* ---- Switches ---- */
+#menu input[type="checkbox"],
+.turtle_dialog input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border: 2px solid var(--kd-field-edge);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+#menu input[type="checkbox"]::before,
+.turtle_dialog input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.22s var(--kd-bounce);
+}
+
+#menu input[type="checkbox"]:checked,
+.turtle_dialog input[type="checkbox"]:checked {
+  border-color: var(--kd-mint);
+  background: var(--kd-mint);
+}
+
+#menu input[type="checkbox"]:checked::before,
+.turtle_dialog input[type="checkbox"]:checked::before {
+  transform: translateX(18px);
+}
+
+/* ---- Pen settings: the panel itself is the card ---- */
+#menu .pen_custom_panel {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+#menu .pen_custom_empty {
+  padding: 18px 14px;
+  border-radius: 18px;
+  background: var(--pn-row);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#menu .pen_custom_controls > .mini_reset_button {
+  justify-self: end;
+  padding: 5px 12px;
+}
+
+/* ---- そのほか: action tiles ---- */
+.etc_stack {
+  display: grid;
+  gap: 10px;
+}
+
+.etc_tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.etc_tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 12px 8px 10px;
+  border: 2px solid var(--kd-field-edge);
+  border-radius: 20px;
+  background: var(--kd-field);
+  color: var(--kd-on-glass);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s var(--kd-bounce), background-color 0.15s, border-color 0.15s;
+}
+
+.etc_tile::before {
+  content: "";
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--kd-c, var(--kd-paper)) var(--pn-i) center / 22px 22px no-repeat;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), 0 3px 10px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s var(--kd-bounce);
+}
+
+.etc_tile:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--kd-field-hover);
+  transform: translateY(-2px);
+}
+
+.etc_tile:hover::before {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+.etc_tile:active {
+  transform: translateY(2px);
+}
+
+.etc_tile.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.etc_tile-invert {
+  --kd-c: var(--kd-lilac);
+  --pn-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%2333245e' stroke-width='2.4'/%3E%3Cpath d='M12 3.5a8.5 8.5 0 010 17z' fill='%2333245e'/%3E%3C/svg%3E");
+}
+
+.etc_tile-save {
+  --kd-c: var(--kd-mint);
+  --pn-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333245e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14'/%3E%3C/svg%3E");
+}
+
+.etc_tile-full {
+  --kd-c: var(--kd-sky);
+  --pn-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333245e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E");
+}
+
+.etc_tile-reset {
+  --kd-c: var(--kd-yellow);
+  --pn-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2333245e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 102.4-5.7L4 8.5M4 3.5v5h5'/%3E%3C/svg%3E");
+}
+
+/* ---- そのほか: folding sections ---- */
+.etc_fold,
+.turtle_help {
+  border: 2px solid var(--kd-field-edge);
+  border-radius: 20px;
+  background: var(--kd-field);
+}
+
+.etc_fold > summary,
+.turtle_help > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 18px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.etc_fold > summary::-webkit-details-marker,
+.turtle_help > summary::-webkit-details-marker {
+  display: none;
+}
+
+.etc_fold > summary::after,
+.turtle_help > summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  background: var(--pn-chevron) center / contain no-repeat;
+  opacity: 0.8;
+  transition: transform 0.2s ease;
+}
+
+.etc_fold[open] > summary::after,
+.turtle_help[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.etc_fold > summary:hover {
+  background: var(--kd-field);
+}
+
+.etc_fold .panel_head_icon {
+  width: 40px;
+  height: 40px;
+}
+
+.etc_fold .pn-ico {
+  width: 22px;
+  height: 22px;
+}
+
+.etc_fold_text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.etc_fold_title,
+.turtle_help_title {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.etc_fold_desc {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.etc_fold_body {
+  display: grid;
+  gap: 8px;
+  padding: 2px 10px 12px;
+}
+
+#menu .etc_fold_body .export_label {
+  background: rgba(10, 8, 30, 0.24);
+}
+
+#menu .etc_fold_body .btn {
+  max-width: none;
+  margin-top: 4px;
+}
+
+/* ---- Turtle dialog ---- */
+.turtle_header {
+  gap: 10px;
+}
+
+.turtle_body {
+  gap: 14px;
+}
+
+.turtle_main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.turtle_editor {
+  display: grid;
+  overflow: hidden;
+  border: 2px solid var(--kd-field-edge);
+  border-radius: 20px;
+  background: var(--pn-well);
+  transition: border-color 0.15s;
+}
+
+.turtle_editor:focus-within {
+  border-color: var(--kd-primary-edge);
+}
+
+.turtle_editor_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 6px 6px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.turtle_editor_title {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+
+#turtle_modal #turtle_sample {
+  width: auto;
+  min-width: 0;
+  max-width: 62%;
+  min-height: 34px;
+  border-radius: 999px;
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+#turtle_modal #turtle_code_input {
+  display: block;
+  min-height: 300px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  tab-size: 2;
+}
+
+.turtle_controls {
+  align-items: stretch;
+  gap: 8px;
+}
+
+.turtle_field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 4px 6px 4px 14px;
+  border-radius: 16px;
+  background: var(--pn-row);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.turtle_field > span {
+  white-space: nowrap;
+}
+
+#turtle_modal #turtle_speed {
+  width: auto;
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.turtle_field-range {
+  padding-right: 12px;
+}
+
+#turtle_density {
+  width: 96px;
+  margin: 0;
+}
+
+#turtle_density_value {
+  min-width: 22px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.turtle_checkbox_label {
+  padding-right: 10px;
+  cursor: pointer;
+}
+
+#turtle_modal #turtle_run_button {
+  gap: 8px;
+  width: auto;
+  min-width: 150px;
+  min-height: 48px;
+  margin-left: auto;
+  border-color: rgba(255, 190, 220, 0.9);
+  background: linear-gradient(135deg, #ff7aa8, #b98cff);
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgba(255, 122, 168, 0.35);
+}
+
+#turtle_modal #turtle_run_button:hover {
+  filter: brightness(1.08);
+}
+
+#turtle_run_button::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}
+
+body:has(#turtle_open_button.is-turtle-running) #turtle_run_button::before {
+  border-radius: 3px;
+  clip-path: none;
+}
+
+/* cheat sheet */
+.turtle_help {
+  font-size: 13px;
+}
+
+.turtle_help > summary {
+  min-height: 52px;
+}
+
+.turtle_help_body {
+  padding: 0 14px 14px;
+}
+
+.turtle_help_list {
+  display: grid;
+  margin: 0;
+}
+
+.turtle_help_row {
+  display: grid;
+  gap: 3px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+}
+
+.turtle_help_row:first-child {
+  padding-top: 2px;
+}
+
+.turtle_help_row dt,
+.turtle_help_row dd {
+  margin: 0;
+}
+
+.turtle_help_row dd {
+  padding-left: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.turtle_help code {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: var(--pn-well);
+  color: #ffc4dc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.turtle_help_sub {
+  margin: 14px 0 8px;
+  font-size: 12px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.turtle_pen_ids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.turtle_pen_ids code {
+  color: #c9f5e4;
+}
+
+@media (min-width: 861px) {
+  .turtle_dialog {
+    max-width: 980px;
+  }
+
+  .turtle_body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  /* the cheat sheet takes the editor column's height and scrolls inside */
+  .turtle_help {
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  }
+
+  .turtle_help > summary {
+    pointer-events: none;
+  }
+
+  .turtle_help > summary::after {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .turtle_modal {
+    padding: 10px;
+  }
+
+  .turtle_dialog {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 14px;
+  }
+
+  .turtle_header h2 {
+    font-size: 17px;
+  }
+
+  #turtle_modal #turtle_code_input {
+    min-height: 200px;
+  }
+
+  .turtle_field {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+
+  .turtle_field-range > span {
+    margin-right: auto;
+  }
+
+  #turtle_modal #turtle_run_button {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  .etc_tile {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etc_tile,
+  .etc_tile::before,
+  #menu input[type="checkbox"]::before,
+  .turtle_dialog input[type="checkbox"]::before {
+    transition: none;
+  }
+}
+
+/* Turtle controls: settings share one row, the run button gets its own */
+.turtle_field {
+  flex: 1 1 auto;
+  justify-content: space-between;
+}
+
+.turtle_field-range > span {
+  margin-right: auto;
+}
+
+#turtle_modal #turtle_run_button {
+  flex: 1 1 100%;
+  max-width: none;
+  margin-left: 0;
+}
+
+@media (min-width: 861px) {
+  #turtle_modal #turtle_code_input {
+    min-height: min(46vh, 440px);
+  }
+
+  .turtle_help > summary {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-radius: 18px 18px 0 0;
+    background: #2f2858;
+  }
+}

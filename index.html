@@ -43,7 +43,9 @@
         <div id="menu" style="display: none">
           <h1 id="plh">ぺんのしゅるい</h1>
           <ul id="pl" class="pen_list">
-            <li class="panel_close_row">
+            <li class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-c-pink"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20zM14 6.5l3.5 3.5"/></svg></span>
+              <h2 class="panel_title">ぺんをえらぶ</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </li>
             <li>
@@ -83,7 +85,9 @@
 
           <h1 id="mlh">もーど</h1>
           <div id="ml">
-            <div class="panel_close_row">
+            <div class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-m-rainbow"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0118 0M6.5 17a5.5 5.5 0 0111 0"/></svg></span>
+              <h2 class="panel_title">にじいろ</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </div>
             <label class="range_label">
@@ -100,18 +104,21 @@
 
           <h1 id="pch">ぺんかすたむ</h1>
           <div id="pc">
-            <div class="panel_close_row">
+            <div class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-c-yellow"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+              <h2 class="panel_title">ぺんのせってい</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </div>
             <div class="pen_custom_panel">
-              <h2 class="pen_custom_title">ぺんかすたむ</h2>
               <div id="pen_custom_controls" class="pen_custom_controls"></div>
             </div>
           </div>
 
           <h1 id="ath">おーと</h1>
           <div id="at">
-            <div class="panel_close_row">
+            <div class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-m-auto"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L15 9M14 4v3M19 9h-3M17.5 5.5l-2 2M10 4.5l.8 1.6M19.5 13l-1.6-.8"/></svg></span>
+              <h2 class="panel_title">おーと</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </div>
             <label class="range_label">
@@ -128,7 +135,9 @@
 
           <h1 id="fdh">ふぇーど</h1>
           <div id="fd">
-            <div class="panel_close_row">
+            <div class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-m-fade"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18M12 3a9 9 0 010 18M16 6.5v11M19.5 9.5v5"/></svg></span>
+              <h2 class="panel_title">きえる</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </div>
             <label class="range_label">
@@ -140,7 +149,9 @@
 
           <h1 id="yhh">やみのくれよん</h1>
           <div id="yh">
-            <div class="panel_close_row">
+            <div class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-m-yami"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></span>
+              <h2 class="panel_title">やみ</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </div>
             <label class="range_label">
@@ -152,7 +163,9 @@
 
           <h1 id="syh">たいしょう</h1>
           <div id="sy">
-            <div class="panel_close_row">
+            <div class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-m-sym"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></span>
+              <h2 class="panel_title">かがみ</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </div>
             <input type="checkbox" id="symmetry_mode" value="true" hidden />
@@ -161,14 +174,14 @@
               <span>じくひょうじ</span>
             </label>
             <label class="export_label">
-              <span>たいしょうしゅるい</span>
+              <span>しゅるい</span>
               <select id="symmetry_type">
                 <option value="rotate" selected>かいてん</option>
                 <option value="mirror">みらー</option>
               </select>
             </label>
             <label class="export_label">
-              <span>たいしょうぶんかつ</span>
+              <span>ぶんかつ</span>
               <select id="symmetry_count">
                 <option value="2">2</option>
                 <option value="3">3</option>
@@ -181,183 +194,200 @@
               </select>
             </label>
             <label class="range_label">
-              <span>ちゅうしんX</span>
+              <span>ちゅうしん よこ</span>
               <input type="range" id="symmetry_origin_x" min="0" max="100" step="1" value="50" />
               <strong id="symmetry_origin_x_value">50%</strong>
-              <button type="button" class="mini_reset_button" id="symmetry_origin_x_reset">50%にもどす</button>
+              <button type="button" class="mini_reset_button" id="symmetry_origin_x_reset">まんなか</button>
             </label>
             <label class="range_label">
-              <span>ちゅうしんY</span>
+              <span>ちゅうしん たて</span>
               <input type="range" id="symmetry_origin_y" min="0" max="100" step="1" value="50" />
               <strong id="symmetry_origin_y_value">50%</strong>
-              <button type="button" class="mini_reset_button" id="symmetry_origin_y_reset">50%にもどす</button>
+              <button type="button" class="mini_reset_button" id="symmetry_origin_y_reset">まんなか</button>
             </label>
           </div>
 
           <h1 id="etch">そのた</h1>
           <div id="etc">
-            <div class="panel_close_row">
+            <div class="panel_close_row panel_head">
+              <span class="panel_head_icon kd-c-sky"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="pn-fill" cx="5.5" cy="12" r="2"/><circle class="pn-fill" cx="12" cy="12" r="2"/><circle class="pn-fill" cx="18.5" cy="12" r="2"/></svg></span>
+              <h2 class="panel_title">そのほか</h2>
               <button type="button" class="panel_close" aria-label="とじる">×</button>
             </div>
-            <ul>
-              <li class="etc_group">
-                <h2 class="etc_group_title">かんたんそうさ</h2>
-                <div class="etc_group_body">
-                  <div class="button_row" hidden>
-                    <a class="btn btn-secondary btn-large" id="undo_button">もどす</a>
-                    <a class="btn btn-secondary btn-large" id="redo_button">やりなおし</a>
-                  </div>
-                  <div hidden><a class="btn btn-primary btn-large" id="clear_button">けす！</a></div>
-                  <div><a class="btn btn-primary btn-large" id="reverse_button">はんてん!</a></div>
-                  <div><a class="btn btn-primary btn-large" id="save_button">PNGほぞん</a></div>
-                  <div><button type="button" class="btn btn-secondary btn-large" id="fullscreen_button">ぜんがめん</button></div>
-                  <div><a class="btn btn-secondary btn-large" id="reset_settings_button">せっていをりせっと</a></div>
+            <div class="etc_stack">
+              <div hidden>
+                <a id="undo_button">もどす</a>
+                <a id="redo_button">やりなおし</a>
+                <a id="clear_button">けす！</a>
+              </div>
+              <div class="etc_tiles">
+                <a class="etc_tile etc_tile-invert" id="reverse_button" role="button">はんてん</a>
+                <a class="etc_tile etc_tile-save" id="save_button" role="button">えをほぞん</a>
+                <button type="button" class="etc_tile etc_tile-full" id="fullscreen_button">ぜんがめん</button>
+                <a class="etc_tile etc_tile-reset" id="reset_settings_button" role="button">りせっと</a>
+              </div>
+
+              <details class="etc_fold">
+                <summary>
+                  <span class="panel_head_icon kd-c-mint"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17.5C6 9 18 15 18 6.5"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="5" r="1.8"/></svg></span>
+                  <span class="etc_fold_text">
+                    <span class="etc_fold_title">SVG なぞり</span>
+                    <span class="etc_fold_desc">ぱすを じどうで なぞる</span>
+                  </span>
+                </summary>
+                <div class="etc_fold_body">
+                  <label class="export_label export_label-stack">
+                    <span>SVG path d</span>
+                    <textarea id="svg_path_input" rows="4" placeholder="M 10 10 L 140 10 L 140 140 Z"></textarea>
+                  </label>
+                  <label class="export_label">
+                    <span>かんかく (px)</span>
+                    <input type="number" id="svg_path_step" min="0.5" max="10" step="0.5" value="4" />
+                  </label>
+                  <label class="export_label">
+                    <span>そくど</span>
+                    <select id="svg_path_speed">
+                      <option value="1" selected>ゆっくり</option>
+                      <option value="2">ふつう</option>
+                      <option value="4">はやめ</option>
+                      <option value="8">とてもはやい</option>
+                    </select>
+                  </label>
+                  <label class="export_label">
+                    <span>きゃんばすにあわせる</span>
+                    <input type="checkbox" id="svg_path_fit" checked />
+                  </label>
+                  <button type="button" class="btn btn-primary btn-large" id="svg_path_draw_button">SVGぱすをなぞる</button>
                 </div>
-              </li>
-              <li class="etc_group">
-                <h2 class="etc_group_title">SVG なぞり</h2>
-                <div class="etc_group_body">
-                  <div class="export_row">
-                    <label class="export_label">
-                      <span>SVG path d</span>
-                      <textarea id="svg_path_input" rows="4" placeholder="M 10 10 L 140 10 L 140 140 Z"></textarea>
-                    </label>
-                    <label class="export_label">
-                      <span>サンプルかんかく (px)</span>
-                      <input type="number" id="svg_path_step" min="0.5" max="10" step="0.5" value="4" />
-                    </label>
-                    <label class="export_label">
-                      <span>きゃんばすにふぃっと</span>
-                      <input type="checkbox" id="svg_path_fit" checked />
-                    </label>
-                    <label class="export_label">
-                      <span>なぞりそくど</span>
-                      <select id="svg_path_speed">
-                        <option value="1" selected>ゆっくり (1点/フレーム)</option>
-                        <option value="2">ふつう (2点/フレーム)</option>
-                        <option value="4">はやめ (4点/フレーム)</option>
-                        <option value="8">とてもはやい (8点/フレーム)</option>
-                      </select>
-                    </label>
-                  </div>
-                  <div><button type="button" class="btn btn-secondary btn-large" id="svg_path_draw_button">SVGぱすをなぞる</button></div>
+              </details>
+
+              <details class="etc_fold">
+                <summary>
+                  <span class="panel_head_icon kd-c-pink"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle class="pn-fill" cx="12" cy="12" r="3.6"/></svg></span>
+                  <span class="etc_fold_text">
+                    <span class="etc_fold_title">ろくが</span>
+                    <span class="etc_fold_desc">かいているところを どうがに</span>
+                  </span>
+                </summary>
+                <div class="etc_fold_body">
+                  <label class="export_label export_label-stack">
+                    <span>ぷりせっと</span>
+                    <select id="record_preset">
+                      <option value="standard" selected>ひょうじゅん (10s / 60fps)</option>
+                      <option value="short_standard">しょーと きれい (15s / 1080x1920)</option>
+                      <option value="short_light">しょーと かるめ (15s / 720x1280)</option>
+                      <option value="custom">かすたむ</option>
+                    </select>
+                  </label>
+                  <label class="export_label">
+                    <span>びょうすう</span>
+                    <input type="number" id="record_seconds" min="1" max="120" step="1" value="10" />
+                  </label>
+                  <label class="export_label">
+                    <span>FPS</span>
+                    <input type="number" id="record_fps" min="1" max="60" step="1" value="60" />
+                  </label>
+                  <label class="export_label">
+                    <span>かいぞうど</span>
+                    <select id="record_resolution">
+                      <option value="source" selected>いまのきゃんばす</option>
+                      <option value="1080x1920">1080x1920 (たて)</option>
+                      <option value="720x1280">720x1280 (たて)</option>
+                      <option value="1920x1080">1920x1080</option>
+                      <option value="1280x720">1280x720</option>
+                      <option value="854x480">854x480</option>
+                      <option value="640x360">640x360</option>
+                    </select>
+                  </label>
+                  <label class="export_label">
+                    <span>がしつ</span>
+                    <select id="record_quality">
+                      <option value="auto" selected>じどう</option>
+                      <option value="2500000">ひくめ (2.5Mbps)</option>
+                      <option value="5000000">ふつう (5Mbps)</option>
+                      <option value="10000000">たかめ (10Mbps)</option>
+                    </select>
+                  </label>
+                  <a class="btn btn-primary btn-large" id="record_button" role="button">10びょう ろくが</a>
                 </div>
-              </li>
-              <li class="etc_group">
-                <h2 class="etc_group_title">ろくが</h2>
-                <div class="etc_group_body">
-                  <div class="export_row">
-                    <label class="export_label">
-                      <span>ろくが ぷりせっと</span>
-                      <select id="record_preset">
-                        <option value="standard" selected>ひょうじゅん (10s / 60fps)</option>
-                        <option value="short_standard">しょーと きれい (15s / 1080x1920)</option>
-                        <option value="short_light">しょーと かるめ (15s / 720x1280)</option>
-                        <option value="custom">かすたむ</option>
-                      </select>
-                    </label>
-                    <label class="export_label">
-                      <span>ろくが びょうすう</span>
-                      <input type="number" id="record_seconds" min="1" max="120" step="1" value="10" />
-                    </label>
-                    <label class="export_label">
-                      <span>ろくが FPS</span>
-                      <input type="number" id="record_fps" min="1" max="60" step="1" value="60" />
-                    </label>
-                    <label class="export_label">
-                      <span>ろくが かいぞうど</span>
-                      <select id="record_resolution">
-                        <option value="source" selected>げんざいのきゃんばす</option>
-                        <option value="1080x1920">1080x1920 (たて)</option>
-                        <option value="720x1280">720x1280 (たて)</option>
-                        <option value="1920x1080">1920x1080</option>
-                        <option value="1280x720">1280x720</option>
-                        <option value="854x480">854x480</option>
-                        <option value="640x360">640x360</option>
-                      </select>
-                    </label>
-                    <label class="export_label">
-                      <span>ろくが がしつ</span>
-                      <select id="record_quality">
-                        <option value="auto" selected>じどう</option>
-                        <option value="2500000">ひくめ (2.5Mbps)</option>
-                        <option value="5000000">ふつう (5Mbps)</option>
-                        <option value="10000000">たかめ (10Mbps)</option>
-                      </select>
-                    </label>
-                  </div>
-                  <div><a class="btn btn-primary btn-large" id="record_button">10秒録画</a></div>
-                </div>
-              </li>
-            </ul>
+              </details>
+            </div>
           </div>
         </div>
 
         <div id="turtle_modal" class="turtle_modal" aria-hidden="true">
           <div class="turtle_dialog" role="dialog" aria-modal="true" aria-labelledby="turtle_title">
             <div class="turtle_header">
-              <h2 id="turtle_title">🐢 たーとるぐらふぃっくす</h2>
+              <span class="panel_head_icon kd-c-green"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="11" cy="13" rx="6.5" ry="5"/><path d="M17.5 12.5c1.5-1.8 3.5-1.2 3.5.3 0 1.4-1.6 2-3 1.4M7 17.5l-1.5 2M15 17.5l1.5 2M7 8.8L5.5 7M15 8.8L16.5 7M4.5 13H3M8.5 11l2.5 2.5 2.5-2.5"/></svg></span>
+              <h2 id="turtle_title">たーとるぐらふぃっくす</h2>
               <button type="button" class="turtle_close" id="turtle_close_button" aria-label="とじる">×</button>
             </div>
             <div class="turtle_body">
-              <label class="turtle_label turtle_label_inline">
-                <span>さんぷる</span>
-                <select id="turtle_sample">
-                  <option value="">さんぷるをえらんでください</option>
-                  <option value="circle">まる</option>
-                  <option value="spiral">うずまき</option>
-                  <option value="rainbow_star">にじのほし</option>
-                  <option value="spinning_squares">くるくるしかく</option>
-                  <option value="sierpinski">しぇるぴんすきー</option>
-                  <option value="pen_zigzag">ぺんきりかえしざぐざぐ</option>
-                </select>
-              </label>
-              <label class="turtle_label">
-                <span>LOGO こーど</span>
-                <textarea id="turtle_code_input" rows="12"
-                  placeholder="repeat 4 [ fd 100 rt 90 ]"></textarea>
-              </label>
-              <div class="turtle_controls">
-                <label class="turtle_label turtle_label_inline">
-                  <span>なぞりそくど</span>
-                  <select id="turtle_speed">
-                    <option value="1">ゆっくり</option>
-                    <option value="8" selected>ふつう</option>
-                    <option value="16">はやい</option>
-                    <option value="64">とてもはやい</option>
-                  </select>
-                </label>
-                <label class="turtle_label turtle_label_inline">
-                  <span>せんのこさ</span>
-                  <input type="range" id="turtle_density" min="1" max="10" step="1" value="10" />
-                  <strong id="turtle_density_value">10</strong>
-                </label>
-                <label class="turtle_label turtle_label_inline turtle_checkbox_label">
-                  <input type="checkbox" id="turtle_show_cursor" checked />
-                  <span>かめをひょうじ</span>
-                </label>
-                <button type="button" class="btn btn-primary btn-large" id="turtle_run_button">じっこう</button>
+              <div class="turtle_main">
+                <div class="turtle_editor">
+                  <div class="turtle_editor_bar">
+                    <label class="turtle_editor_title" for="turtle_code_input">LOGO こーど</label>
+                    <select id="turtle_sample" aria-label="さんぷる">
+                      <option value="">さんぷるをえらぶ</option>
+                      <option value="circle">まる</option>
+                      <option value="spiral">うずまき</option>
+                      <option value="rainbow_star">にじのほし</option>
+                      <option value="spinning_squares">くるくるしかく</option>
+                      <option value="sierpinski">しぇるぴんすきー</option>
+                      <option value="pen_zigzag">ぺんきりかえしざぐざぐ</option>
+                    </select>
+                  </div>
+                  <textarea id="turtle_code_input" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off"
+                    placeholder="repeat 4 [ fd 100 rt 90 ]"></textarea>
+                </div>
+                <div class="turtle_controls">
+                  <label class="turtle_label turtle_field">
+                    <span>はやさ</span>
+                    <select id="turtle_speed">
+                      <option value="1">ゆっくり</option>
+                      <option value="8" selected>ふつう</option>
+                      <option value="16">はやい</option>
+                      <option value="64">とてもはやい</option>
+                    </select>
+                  </label>
+                  <label class="turtle_label turtle_field turtle_field-range">
+                    <span>せんのこさ</span>
+                    <input type="range" id="turtle_density" min="1" max="10" step="1" value="10" />
+                    <strong id="turtle_density_value">10</strong>
+                  </label>
+                  <label class="turtle_label turtle_field turtle_checkbox_label">
+                    <span>かめをみせる</span>
+                    <input type="checkbox" id="turtle_show_cursor" checked />
+                  </label>
+                  <button type="button" class="btn btn-primary btn-large" id="turtle_run_button">じっこう</button>
+                </div>
               </div>
-              <details class="turtle_help">
-                <summary>つかいかた</summary>
-                <table class="turtle_help_table">
-                  <tr><td><code>fd 100</code></td><td>まえにすすむ</td></tr>
-                  <tr><td><code>bk 50</code></td><td>うしろにすすむ</td></tr>
-                  <tr><td><code>rt 90</code></td><td>みぎにまがる</td></tr>
-                  <tr><td><code>lt 45</code></td><td>ひだりにまがる</td></tr>
-                  <tr><td><code>pu</code></td><td>ぺんをあげる</td></tr>
-                  <tr><td><code>pd</code></td><td>ぺんをおろす</td></tr>
-                  <tr><td><code>repeat 4 [ ... ]</code></td><td>くりかえす</td></tr>
-                  <tr><td><code>to koch [n len] [ ... ]</code></td><td>ぷろしーじゃをていぎ</td></tr>
-                  <tr><td><code>call koch [4 180]</code></td><td>ぷろしーじゃをよぶ</td></tr>
-                  <tr><td><code>if n [ ... ] [ ... ]</code></td><td>ぶんき（0なら うしろ）</td></tr>
-                  <tr><td><code>len/3, n-1, (n+2)*5</code></td><td>かんたんな しきがつかえる</td></tr>
-                  <tr><td><code>size 48</code></td><td>おおきさをへんこう</td></tr>
-                  <tr><td><code>hls 200 55 90</code></td><td>いろ(HLS)をへんこう</td></tr>
-                  <tr><td><code>pen normal_pen</code></td><td>ぺんのしゅるいをへんこう</td></tr>
-                  <tr><td><code>pen none</code></td><td>ぺんなし（えがかない）</td></tr>
-                  <tr><td><code>pen ID</code></td><td>normal_pen / blood_pen / fur_pen / snow_pen / hoshi_pen / life_pen / hane_pen / nami_pen / spray_pen / bubble_pen / orbit_pen / fractal_bloom_pen / degi_pen / shinmyaku_pen / amedrop_pen / none</td></tr>
-                </table>
+              <details class="turtle_help" id="turtle_help">
+                <summary>
+                  <span class="panel_head_icon kd-c-yellow"><svg class="pn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg></span>
+                  <span class="turtle_help_title">つかいかた</span>
+                </summary>
+                <div class="turtle_help_body">
+                  <dl class="turtle_help_list">
+                    <div class="turtle_help_row"><dt><code>fd 100</code></dt><dd>まえにすすむ</dd></div>
+                    <div class="turtle_help_row"><dt><code>bk 50</code></dt><dd>うしろにすすむ</dd></div>
+                    <div class="turtle_help_row"><dt><code>rt 90</code></dt><dd>みぎにまがる</dd></div>
+                    <div class="turtle_help_row"><dt><code>lt 45</code></dt><dd>ひだりにまがる</dd></div>
+                    <div class="turtle_help_row"><dt><code>pu</code></dt><dd>ぺんをあげる</dd></div>
+                    <div class="turtle_help_row"><dt><code>pd</code></dt><dd>ぺんをおろす</dd></div>
+                    <div class="turtle_help_row"><dt><code>size 48</code></dt><dd>おおきさをかえる</dd></div>
+                    <div class="turtle_help_row"><dt><code>hls 200 55 90</code></dt><dd>いろ(HLS)をかえる</dd></div>
+                    <div class="turtle_help_row"><dt><code>pen normal_pen</code></dt><dd>ぺんをかえる</dd></div>
+                    <div class="turtle_help_row"><dt><code>pen none</code></dt><dd>ぺんなし（かかない）</dd></div>
+                    <div class="turtle_help_row"><dt><code>repeat 4 [ ... ]</code></dt><dd>くりかえす</dd></div>
+                    <div class="turtle_help_row"><dt><code>to koch [n len] [ ... ]</code></dt><dd>ぷろしーじゃをつくる</dd></div>
+                    <div class="turtle_help_row"><dt><code>call koch [4 180]</code></dt><dd>ぷろしーじゃをよぶ</dd></div>
+                    <div class="turtle_help_row"><dt><code>if n [ ... ] [ ... ]</code></dt><dd>ぶんき（0なら うしろ）</dd></div>
+                    <div class="turtle_help_row"><dt><code>len/3, n-1, (n+2)*5</code></dt><dd>かんたんな しきがつかえる</dd></div>
+                  </dl>
+                  <p class="turtle_help_sub">pen でつかえる なまえ</p>
+                  <div class="turtle_pen_ids"><code>normal_pen</code><code>blood_pen</code><code>fur_pen</code><code>snow_pen</code><code>hoshi_pen</code><code>life_pen</code><code>hane_pen</code><code>nami_pen</code><code>spray_pen</code><code>bubble_pen</code><code>orbit_pen</code><code>fractal_bloom_pen</code><code>degi_pen</code><code>shinmyaku_pen</code><code>amedrop_pen</code><code>none</code></div>
+                </div>
               </details>
             </div>
           </div>
