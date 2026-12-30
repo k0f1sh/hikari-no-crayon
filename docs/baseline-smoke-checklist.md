@@ -28,6 +28,10 @@ This checklist defines current expected behavior before modernization.
    - orbit_pen
    - degi_pen
    - yami_pen
+   - hanabi_pen
+   - ito_pen
+   - aurora_pen
+   - houseki_pen
 3. Draw a stroke for each and confirm visually distinct output.
 
 ## Size / Color

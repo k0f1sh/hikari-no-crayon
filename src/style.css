@@ -565,6 +565,27 @@ select {
   filter: brightness(1.06) contrast(1.08);
 }
 
+.pen_icon_sprite:is([data-pen-icon="hanabi_pen"], [data-pen-icon="ito_pen"], [data-pen-icon="aurora_pen"], [data-pen-icon="houseki_pen"]) {
+  background-size: 92% auto;
+  background-position: center;
+}
+
+.pen_icon_sprite[data-pen-icon="hanabi_pen"] {
+  background-image: url("../img/pen_icon_hanabi.svg");
+}
+
+.pen_icon_sprite[data-pen-icon="ito_pen"] {
+  background-image: url("../img/pen_icon_ito.svg");
+}
+
+.pen_icon_sprite[data-pen-icon="aurora_pen"] {
+  background-image: url("../img/pen_icon_aurora.svg");
+}
+
+.pen_icon_sprite[data-pen-icon="houseki_pen"] {
+  background-image: url("../img/pen_icon_houseki.svg");
+}
+
 .pen_name {
   font-size: 10px;
   line-height: 1.2;

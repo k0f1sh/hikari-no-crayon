@@ -116,6 +116,8 @@ function setPointerPosition(event: PointerEvent): void {
 }
 
 const PEN_CUSTOM_CONTROLS_ID = "pen_custom_controls";
+// These pens place marks by distance, so fast strokes must not leave gaps.
+const ALWAYS_INTERPOLATED_PENS = new Set(["hanabi_pen", "ito_pen", "aurora_pen", "houseki_pen"]);
 const VALID_SYMMETRY_COUNTS = [2, 3, 4, 5, 6, 8, 16, 32] as const;
 
 const SPRITE_POS: { posX: number; posY: number }[] = [
@@ -136,6 +138,15 @@ const SPRITE_POS: { posX: number; posY: number }[] = [
     { posX: 100, posY: 89.417 },
 ];
 
+// Pens after the sprite sheet's 15 cells have their own image, set in style.css.
+function applyPenIcon(element: HTMLElement, penIndex: number): void {
+  const sprite = SPRITE_POS[penIndex];
+  element.textContent = "";
+  element.classList.add("pen_icon_sprite");
+  element.dataset.penIcon = PEN_CATALOG[penIndex].value;
+  element.style.backgroundPosition = sprite ? `${sprite.posX}% ${sprite.posY}%` : "";
+}
+
 function ensurePenOptions(): void {
   const penList = document.getElementById("pl");
   if (!penList) {
@@ -144,8 +155,6 @@ function ensurePenOptions(): void {
 
   for (let i = 0; i < PEN_CATALOG.length; i++) {
     const pen = PEN_CATALOG[i];
-    const sp = SPRITE_POS[i];
-    const bgPos = sp ? `${sp.posX}% ${sp.posY}%` : "0% 0%";
 
     const existing = penList.querySelector<HTMLInputElement>(`input[name="pen"][value="${pen.value}"]`);
     if (existing) {
@@ -153,9 +162,7 @@ function ensurePenOptions(): void {
       const label = existing.closest("label");
       const iconEl = label?.querySelector<HTMLElement>(".pen_icon");
       if (iconEl) {
-        iconEl.textContent = "";
-        iconEl.classList.add("pen_icon_sprite");
-        iconEl.style.backgroundPosition = bgPos;
+        applyPenIcon(iconEl, i);
       }
       continue;
     }
@@ -170,8 +177,8 @@ function ensurePenOptions(): void {
     input.value = pen.value;
 
     const icon = document.createElement("span");
-    icon.className = "pen_icon pen_icon_sprite";
-    icon.style.backgroundPosition = bgPos;
+    icon.className = "pen_icon";
+    applyPenIcon(icon, i);
 
     const name = document.createElement("span");
     name.className = "pen_name";
@@ -1291,12 +1298,7 @@ export function bindUiEvents(): void {
     // Update brush icon to sprite image
     const brushIcon = penDockValue.closest(".dock_btn_pen")?.querySelector(".dock_pen_brush_icon");
     if (brushIcon instanceof HTMLElement && penIndex >= 0) {
-      brushIcon.textContent = "";
-      brushIcon.classList.add("pen_icon_sprite");
-      const sp = SPRITE_POS[penIndex];
-      if (sp) {
-        brushIcon.style.backgroundPosition = `${sp.posX}% ${sp.posY}%`;
-      }
+      applyPenIcon(brushIcon, penIndex);
     }
 
     const nameEl = document.createElement("span");
@@ -1859,6 +1861,7 @@ export function bindUiEvents(): void {
         snow_pen: 1.3,       // ゆき
         fur_pen: 1.3,        // ふぁー
         shinmyaku_pen: 0.3,  // しんみゃく
+        aurora_pen: 0.6,     // おーろら
       };
       const totalHeight = Math.max(0, (rowCount - 1) * rowGap);
       const startX = Math.max(30, Math.round(rowWidth / 2));
@@ -2625,6 +2628,9 @@ export function bindUiEvents(): void {
 
   const shouldUseLinearInterpolationForCurrentPen = () => {
     const penName = app.selectedPenName;
+    if (ALWAYS_INTERPOLATED_PENS.has(penName)) {
+      return true;
+    }
     if (penName !== "normal_pen" && penName !== "nami_pen") {
       return false;
     }

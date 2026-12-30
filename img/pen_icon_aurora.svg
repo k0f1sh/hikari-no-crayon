@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#a56bff"/><stop offset="0.50" stop-color="#4fb6ff"/><stop offset="1.00" stop-color="#4dffb0"/></linearGradient>
+    <filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b06bff" stop-opacity="0"/><stop offset=".5" stop-color="#6b9bff" stop-opacity=".75"/><stop offset="1" stop-color="#4dffb0"/></linearGradient>
+  </defs>
+  <g transform="rotate(35 60 60)">
+    <path d="M49 12h22v74L60 108 49 86z" fill="#4dffb0" opacity=".6" filter="url(#g)"/>
+    <path d="M49 16q0-6 6-6h10q6 0 6 6v68H49z" fill="url(#b)" stroke="#1b1636" stroke-width="2"/>
+    <path d="M49 84h22L60 108z" fill="#d6ffe9" stroke="#1b1636" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M49 24h22M49 78h22" stroke="#1b1636" stroke-width="2"/>
+    <path d="M54 29v44" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  </g>
+<path d="M4 10Q14 2 24 12T46 8V48Q34 58 24 48T4 54z" fill="url(#a)"/><path d="M70 62Q82 54 92 64T116 58V104Q104 114 92 104T70 108z" fill="url(#a)"/>
+</svg>
