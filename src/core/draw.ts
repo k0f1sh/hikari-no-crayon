@@ -103,3 +103,16 @@ export function drawDarkCircle(x: number, y: number, r: number): void {
   drawCircle(x, y, r, hsvToRgb(0, 0, 0), 0.2, 1.0);
   c.globalCompositeOperation = getDrawCompositeOperation();
 }
+
+/** Soft light with a chosen strength, for halos that must not hide what is under them. */
+export function drawGlow(x: number, y: number, r: number, color: Color, a: number): void {
+  const c = requireMainContext();
+  const grad = c.createRadialGradient(x, y, 0, x, y, r);
+  grad.addColorStop(0, colorToString(color, a));
+  grad.addColorStop(0.35, colorToString(color, a * 0.4));
+  grad.addColorStop(1, colorToString(color, 0));
+  c.fillStyle = grad;
+  c.beginPath();
+  c.arc(x, y, r, 0, Math.PI * 2);
+  c.fill();
+}

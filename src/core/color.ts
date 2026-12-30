@@ -155,3 +155,18 @@ export function hexToRgb(hex: string): Color {
     b: Number.parseInt(value.slice(4, 6), 16),
   };
 }
+
+export function mixColor(from: Color, to: Color, ratio: number): Color {
+  const t = Math.max(0, Math.min(1, ratio));
+  return {
+    r: from.r + (to.r - from.r) * t,
+    g: from.g + (to.g - from.g) * t,
+    b: from.b + (to.b - from.b) * t,
+  };
+}
+
+/** Leans a color toward a neighbouring hue; the sign picks the direction. Greys stay grey. */
+export function leanHue(color: Color, amount: number): Color {
+  const { r, g, b } = color;
+  return mixColor(color, amount >= 0 ? { r: g, g: b, b: r } : { r: b, g: r, b: g }, Math.abs(amount));
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0.00" stop-color="#c9f7ff"/><stop offset="0.50" stop-color="#6fc3ff"/><stop offset="1.00" stop-color="#6a6cf0"/></linearGradient>
+    <filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <g transform="rotate(35 60 60)">
+    <path d="M49 12h22v74L60 108 49 86z" fill="#6fc3ff" opacity=".6" filter="url(#g)"/>
+    <path d="M49 16q0-6 6-6h10q6 0 6 6v68H49z" fill="url(#b)" stroke="#1b1636" stroke-width="2"/>
+    <path d="M49 84h22L60 108z" fill="#eafcff" stroke="#1b1636" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M49 24h22M49 78h22" stroke="#1b1636" stroke-width="2"/>
+    <path d="M54 29v44" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  </g>
+<path d="M12 20L40 12" stroke="#a9ecff" stroke-width="1.6"/><path d="M12 20L30 44" stroke="#a9ecff" stroke-width="1.6"/><path d="M40 12L30 44" stroke="#a9ecff" stroke-width="1.6"/><path d="M30 44L10 58" stroke="#a9ecff" stroke-width="1.6"/><path d="M12 20L10 58" stroke="#a9ecff" stroke-width="1.6"/><path d="M84 74L110 66" stroke="#a9ecff" stroke-width="1.6"/><path d="M110 66L104 100" stroke="#a9ecff" stroke-width="1.6"/><path d="M104 100L76 106" stroke="#a9ecff" stroke-width="1.6"/><path d="M84 74L76 106" stroke="#a9ecff" stroke-width="1.6"/><path d="M84 74L104 100" stroke="#a9ecff" stroke-width="1.6"/><path d="M110 66L76 106" stroke="#a9ecff" stroke-width="1.6"/><circle cx="12" cy="20" r="3" fill="#fff"/><circle cx="40" cy="12" r="3" fill="#fff"/><circle cx="30" cy="44" r="3" fill="#fff"/><circle cx="10" cy="58" r="3" fill="#fff"/><circle cx="84" cy="74" r="3" fill="#fff"/><circle cx="110" cy="66" r="3" fill="#fff"/><circle cx="104" cy="100" r="3" fill="#fff"/><circle cx="76" cy="106" r="3" fill="#fff"/>
+</svg>

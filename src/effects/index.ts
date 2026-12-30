@@ -11,3 +11,7 @@ export { FractalBloomEffect } from "./items/FractalBloomEffect";
 export { LifeGameEffect } from "./items/LifeGameEffect";
 export { AmedropEffect } from "./items/AmedropEffect";
 export { BubbleBurstEffect } from "./items/BubbleBurstEffect";
+export { HanabiEffect } from "./items/HanabiEffect";
+export { AuroraEffect } from "./items/AuroraEffect";
+export { HousekiEffect } from "./items/HousekiEffect";
+export { ItoEffect } from "./items/ItoEffect";
